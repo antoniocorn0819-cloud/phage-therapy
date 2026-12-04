@@ -23,10 +23,13 @@ texture = ExtResource("2_1f4sh")
 
 [node name="Components" type="Node" parent="." unique_id=848099460]
 
-[node name="Colision Box" type="Area2D" parent="." unique_id=1198648277]
+[node name="Colision Box" type="Area2D" parent="." unique_id=1198648277 node_paths=PackedStringArray("collison_shape")]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("3_pmci5")
+collison_shape = NodePath("Inter Bacteria Collision")
+collision_radius = 40.0
+radius_zero_force = 40.0
 
 [node name="Inter Bacteria Collision" type="CollisionShape2D" parent="Colision Box" unique_id=227159757]
 shape = SubResource("CircleShape2D_yf5fn")
