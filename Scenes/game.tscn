@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ctv2t1j1uag2h"]
+
+[ext_resource type="PackedScene" uid="uid://lr5wblna7yn1" path="res://Scenes/Bacteria/fodder_bacteria.tscn" id="1_ebmjs"]
+
+[node name="Game" type="Node2D" unique_id=1342846990]
+
+[node name="Bacteria Container" type="Node2D" parent="." unique_id=1053127690]
+
+[node name="FodderBacteria" parent="Bacteria Container" unique_id=1087526798 instance=ExtResource("1_ebmjs")]
+position = Vector2(79, 49)

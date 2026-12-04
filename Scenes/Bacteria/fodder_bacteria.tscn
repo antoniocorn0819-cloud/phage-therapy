@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://lr5wblna7yn1"]
+
+[ext_resource type="Script" uid="uid://y6vbtjq1h7fd" path="res://Scripts/Bacteria/fodder_bacteria.gd" id="1_bx0tm"]
+[ext_resource type="Texture2D" uid="uid://ydbncxwkx5bl" path="res://Assets/Visual/Bacteria/bacteria_outline.png" id="2_1f4sh"]
+[ext_resource type="Script" uid="uid://dmj47nfw3bfud" path="res://Scripts/Bacteria/Components/bacteria_collision_component.gd" id="3_pmci5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 23.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+
+[node name="FodderBacteria" type="RigidBody2D" unique_id=1087526798]
+modulate = Color(0.475505, 0.67721003, 0.34588557, 1)
+collision_layer = 0
+gravity_scale = 0.0
+script = ExtResource("1_bx0tm")
+
+[node name="Rigid Body Collision" type="CollisionShape2D" parent="." unique_id=1141727351]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=342122554]
+texture = ExtResource("2_1f4sh")
+
+[node name="Components" type="Node" parent="." unique_id=848099460]
+
+[node name="Colision Box" type="Area2D" parent="." unique_id=1198648277]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_pmci5")
+
+[node name="Inter Bacteria Collision" type="CollisionShape2D" parent="Colision Box" unique_id=227159757]
+shape = SubResource("CircleShape2D_yf5fn")
