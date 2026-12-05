@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dmj47nfw3bfud" path="res://Scripts/Bacteria/Components/bacteria_collision_component.gd" id="3_pmci5"]
 [ext_resource type="Script" uid="uid://0glfygsrmc72" path="res://Scripts/Bacteria/Components/bacteria_infectable_component.gd" id="4_n257q"]
 [ext_resource type="PackedScene" uid="uid://c8n7bpqc0vlpx" path="res://Scenes/Phage/defualt_phage.tscn" id="5_8chf8"]
+[ext_resource type="PackedScene" uid="uid://bj8hjkgi7ctik" path="res://Scenes/Special Effects/bacterial_explosion.tscn" id="6_bj0rh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 23.0
@@ -14,19 +15,20 @@ radius = 23.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
 radius = 23.086792
 
-[node name="FodderBacteria" type="RigidBody2D" unique_id=1087526798 node_paths=PackedStringArray("infectable_component")]
-modulate = Color(0.475505, 0.67721003, 0.34588557, 1)
+[node name="FodderBacteria" type="RigidBody2D" unique_id=1087526798 node_paths=PackedStringArray("infectable_component", "bacteria")]
 collision_layer = 0
 gravity_scale = 0.0
 lock_rotation = true
-linear_damp = 1.0
+linear_damp = 0.5
 script = ExtResource("1_bx0tm")
 infectable_component = NodePath("BacteriaInfectableComponent")
+bacteria = NodePath(".")
 
 [node name="Rigid Body Collision" type="CollisionShape2D" parent="." unique_id=1141727351]
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=342122554]
+self_modulate = Color(0.4745098, 0.6784314, 0.34509805, 1)
 texture = ExtResource("2_1f4sh")
 
 [node name="Components" type="Node" parent="." unique_id=848099460]
@@ -44,12 +46,14 @@ strength = 20.0
 [node name="Inter Bacteria Collision" type="CollisionShape2D" parent="Colision Box" unique_id=227159757]
 shape = SubResource("CircleShape2D_yf5fn")
 
-[node name="BacteriaInfectableComponent" type="Area2D" parent="." unique_id=2013774716]
+[node name="BacteriaInfectableComponent" type="Area2D" parent="." unique_id=2013774716 node_paths=PackedStringArray("bacteria")]
 visible = false
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("4_n257q")
 phage = ExtResource("5_8chf8")
+bacteria = NodePath("..")
+explosion_particles = ExtResource("6_bj0rh")
 metadata/_custom_type_script = "uid://0glfygsrmc72"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BacteriaInfectableComponent" unique_id=979895286]
