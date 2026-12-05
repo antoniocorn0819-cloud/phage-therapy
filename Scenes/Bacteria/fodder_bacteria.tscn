@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://0glfygsrmc72" path="res://Scripts/Bacteria/Components/bacteria_infectable_component.gd" id="4_n257q"]
 [ext_resource type="PackedScene" uid="uid://c8n7bpqc0vlpx" path="res://Scenes/Phage/defualt_phage.tscn" id="5_8chf8"]
 [ext_resource type="PackedScene" uid="uid://bj8hjkgi7ctik" path="res://Scenes/Special Effects/bacterial_explosion.tscn" id="6_bj0rh"]
+[ext_resource type="Texture2D" uid="uid://dhod6t42rcg0r" path="res://Assets/Visual/Phage/phage_infection.png" id="7_0fbo4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 23.0
@@ -15,7 +16,48 @@ radius = 23.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
 radius = 23.086792
 
-[node name="FodderBacteria" type="RigidBody2D" unique_id=1087526798 node_paths=PackedStringArray("infectable_component", "bacteria")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4qrd"]
+atlas = ExtResource("7_0fbo4")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hgkm"]
+atlas = ExtResource("7_0fbo4")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0s0sc"]
+atlas = ExtResource("7_0fbo4")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhnbo"]
+atlas = ExtResource("7_0fbo4")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4qrd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hgkm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0s0sc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhnbo")
+}],
+"loop": 0,
+"name": &"infected",
+"speed": 10.0
+}]
+
+[node name="FodderBacteria" type="RigidBody2D" unique_id=1087526798 node_paths=PackedStringArray("infectable_component", "bacteria", "ring_sprite", "inner_phage_sprite")]
 collision_layer = 0
 gravity_scale = 0.0
 lock_rotation = true
@@ -23,11 +65,15 @@ linear_damp = 0.5
 script = ExtResource("1_bx0tm")
 infectable_component = NodePath("BacteriaInfectableComponent")
 bacteria = NodePath(".")
+ring_sprite = NodePath("Ring Sprite")
+inner_phage_sprite = NodePath("Inner Phage")
+color_1 = Color(0.30588236, 0.5176471, 0.34509805, 1)
+color_2 = Color(0.5058824, 0.6784314, 0.34509805, 1)
 
 [node name="Rigid Body Collision" type="CollisionShape2D" parent="." unique_id=1141727351]
 shape = SubResource("CircleShape2D_g4v7s")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=342122554]
+[node name="Ring Sprite" type="Sprite2D" parent="." unique_id=342122554]
 self_modulate = Color(0.4745098, 0.6784314, 0.34509805, 1)
 texture = ExtResource("2_1f4sh")
 
@@ -58,5 +104,10 @@ metadata/_custom_type_script = "uid://0glfygsrmc72"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BacteriaInfectableComponent" unique_id=979895286]
 shape = SubResource("CircleShape2D_57qmd")
+
+[node name="Inner Phage" type="AnimatedSprite2D" parent="." unique_id=1657838661]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"empty"
+autoplay = "empty"
 
 [connection signal="area_entered" from="BacteriaInfectableComponent" to="BacteriaInfectableComponent" method="_on_area_entered"]

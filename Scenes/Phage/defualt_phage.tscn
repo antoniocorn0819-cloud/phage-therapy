@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ds7nmi4jt700p" path="res://Scripts/Phage/defualt_phage.gd" id="1_7u0es"]
 [ext_resource type="Texture2D" uid="uid://cig7887unhsa4" path="res://Assets/Visual/Phage/phage.png" id="2_7u0es"]
+[ext_resource type="PackedScene" uid="uid://4gki586k6sym" path="res://Scenes/Special Effects/attached_phage.tscn" id="2_aff5s"]
 [ext_resource type="Script" uid="uid://wjxrsp4fjdrh" path="res://Scripts/Phage/Components/phage_attack_component.gd" id="3_nm80r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
@@ -21,13 +22,13 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
 radius = 8.0
 
-[node name="DefualtPhage" type="RigidBody2D" unique_id=1034398885 node_paths=PackedStringArray("phage_attack_component", "sprite")]
+[node name="DefualtPhage" type="RigidBody2D" unique_id=1034398885 node_paths=PackedStringArray("phage_attack_component")]
 z_index = -3
 collision_layer = 0
 gravity_scale = 0.0
 script = ExtResource("1_7u0es")
 phage_attack_component = NodePath("Attack Area")
-sprite = NodePath("AnimatedSprite2D")
+attached_phage_scene = ExtResource("2_aff5s")
 metadata/_custom_type_script = "uid://uvu7o4glqxjn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=651906126]

@@ -1,0 +1,28 @@
+class_name BacteriaManager extends Node2D
+
+# wont have very much control, but rather will be an interface for the big game script
+# main complication is going to be spawning things
+# and keeping track once things die
+
+var infectable_spawn_count: int
+var hazard_spawn_count:int
+
+var infectable_spawn_cap: int = 15
+var hazard_spawn_cap: int = 15
+
+var horizontal_spawn_range: Vector2 = Vector2(30, 610)
+var vertical_spawn_range: Vector2 = Vector2(30, 290)
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+func random_position() -> Vector2:
+	return Vector2.ZERO
+
+
+func spawn_wave(count: int, profile: BacteriaProfileResource) -> void:
+	for i in count:
+		# iterates i times
+		pass

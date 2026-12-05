@@ -6,6 +6,8 @@ class_name BacteriaInfectableComponent extends Area2D
 
 @export var explosion_particles: PackedScene
 
+signal infected
+
 signal launch_phage
 
 
@@ -29,6 +31,7 @@ func on_infectable_area_entered(area: Area2D) -> void:
 		if attacking_phage.current_state == attacking_phage.States.active:
 			attacking_phage.disable_attack(bacteria)
 			current_state = States.infected
+			infected.emit()
 
 
 func _physics_process(delta: float) -> void:

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://4gki586k6sym"]
+
+[ext_resource type="Texture2D" uid="uid://c0hx0aaopsaaf" path="res://Assets/Visual/Phage/phage-injection.png" id="1_54xix"]
+[ext_resource type="Script" uid="uid://blstrl4ad1ee3" path="res://Scripts/Effects/attached_phage.gd" id="2_64ukw"]
+[ext_resource type="PackedScene" uid="uid://di15h3digxiu3" path="res://Scenes/Special Effects/phage_explosion.tscn" id="3_64ukw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8oht"]
+atlas = ExtResource("1_54xix")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkgsr"]
+atlas = ExtResource("1_54xix")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3teje"]
+atlas = ExtResource("1_54xix")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lpvux"]
+atlas = ExtResource("1_54xix")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8oht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkgsr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3teje")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lpvux")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Attached Phage" type="AnimatedSprite2D" unique_id=1831509226]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame = 3
+frame_progress = 1.0
+offset = Vector2(-9, 0)
+script = ExtResource("2_64ukw")
+phage_explosion_particles = ExtResource("3_64ukw")

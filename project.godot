@@ -15,6 +15,10 @@ run/main_scene="uid://ctv2t1j1uag2h"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+c="*uid://rjdpf5fr6g0o"
+
 [display]
 
 window/size/viewport_width=640
@@ -26,6 +30,7 @@ window/stretch/scale_mode="integer"
 [file_customization]
 
 folder_colors={
+"res://Resources/": "purple",
 "res://Scenes/": "red",
 "res://Scripts/": "green"
 }

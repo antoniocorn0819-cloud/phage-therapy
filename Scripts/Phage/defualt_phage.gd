@@ -4,7 +4,7 @@ extends Phage
 var momentum_transfer_percentage: float = 0.15
 
 @export var phage_attack_component: PhageAttackComponent
-@export var sprite: AnimatedSprite2D
+@export var attached_phage_scene: PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,11 +23,16 @@ func attach_phage(bacteria: Bacteria):
 	
 	# Code that handles creating dead attatchment.
 	
-	var attached_phage = sprite.duplicate()
+	var attached_phage: AttachedPhage = attached_phage_scene.instantiate()
 	attached_phage.transform = transform
 	attached_phage.z_index = -3
-	print(attached_phage.global_position)
 	bacteria.add_child(attached_phage)
+	# Important
+	bacteria.attached_phage = attached_phage
+	
+	# attached_phage.rotation = (attached_phage.rotation + (attached_phage.global_position - bacteria.global_position - ).angle())/2
+	# try and rework rotation
+	
 	attached_phage.global_position = global_position
 	attached_phage.self_modulate = Color.WHITE
 	queue_free()

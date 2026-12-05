@@ -8,17 +8,33 @@ const LAUNCH_VELOCITY = 300
 
 @export var death_particles: PackedScene # Needs to be GPU particles
 
+@export var ring_sprite: Sprite2D
+
+@export var inner_phage_sprite: AnimatedSprite2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	set_colors()
 	infectable_component.launch_phage.connect(launch_phage)
+	infectable_component.infected.connect(on_infection)
+	
+	# setting colors
+	ring_sprite.self_modulate = _generate_color()
+
+func set_colors():
+	color = _generate_color()
+	ring_sprite.self_modulate = color
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	match infectable_component.current_state:
 		infectable_component.States.infected:
-			pass
+			var mouse_displacement: Vector2 = get_global_mouse_position() - global_position
+			inner_phage_sprite.rotation = mouse_displacement.angle()
+	
+	# pass on colors
+	
 
 
 func launch_phage():
@@ -30,5 +46,12 @@ func launch_phage():
 	get_tree().root.add_child(new_phage)
 	
 	# killing stage
-	infectable_component.explode(Color.WHITE, mouse_displacement.normalized())
+	
+	# implement the phage explosion particles
+	infectable_component.explode(color, mouse_displacement.normalized())
+	attached_phage.explode(mouse_displacement.normalized())
 	queue_free()
+
+
+func on_infection():
+	inner_phage_sprite.play("infected") 

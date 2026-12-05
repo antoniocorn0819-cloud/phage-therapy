@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b8q1jxqrws0hw"]
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1541317776]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1247474209]
