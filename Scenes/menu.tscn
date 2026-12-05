@@ -5,8 +5,6 @@
 [node name="Control" type="Control" parent="." unique_id=1923476641]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 

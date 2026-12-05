@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Phage Therapy"
-run/main_scene="res://Scenes/menu.tscn"
+run/main_scene="uid://ctv2t1j1uag2h"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -23,9 +23,17 @@ window/stretch/mode="viewport"
 window/stretch/aspect="ignore"
 window/stretch/scale_mode="integer"
 
+[file_customization]
+
+folder_colors={
+"res://Scenes/": "red",
+"res://Scripts/": "green"
+}
+
 [layer_names]
 
 2d_physics/layer_2="Bacterial Collision Layer"
+2d_physics/layer_3="Phage Layer"
 
 [physics]
 

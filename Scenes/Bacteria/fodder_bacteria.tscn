@@ -3,17 +3,25 @@
 [ext_resource type="Script" uid="uid://y6vbtjq1h7fd" path="res://Scripts/Bacteria/fodder_bacteria.gd" id="1_bx0tm"]
 [ext_resource type="Texture2D" uid="uid://ydbncxwkx5bl" path="res://Assets/Visual/Bacteria/bacteria_outline.png" id="2_1f4sh"]
 [ext_resource type="Script" uid="uid://dmj47nfw3bfud" path="res://Scripts/Bacteria/Components/bacteria_collision_component.gd" id="3_pmci5"]
+[ext_resource type="Script" uid="uid://0glfygsrmc72" path="res://Scripts/Bacteria/Components/bacteria_infectable_component.gd" id="4_n257q"]
+[ext_resource type="PackedScene" uid="uid://c8n7bpqc0vlpx" path="res://Scenes/Phage/defualt_phage.tscn" id="5_8chf8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 23.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
 
-[node name="FodderBacteria" type="RigidBody2D" unique_id=1087526798]
+[sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
+radius = 23.086792
+
+[node name="FodderBacteria" type="RigidBody2D" unique_id=1087526798 node_paths=PackedStringArray("infectable_component")]
 modulate = Color(0.475505, 0.67721003, 0.34588557, 1)
 collision_layer = 0
 gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 1.0
 script = ExtResource("1_bx0tm")
+infectable_component = NodePath("BacteriaInfectableComponent")
 
 [node name="Rigid Body Collision" type="CollisionShape2D" parent="." unique_id=1141727351]
 shape = SubResource("CircleShape2D_g4v7s")
@@ -23,13 +31,28 @@ texture = ExtResource("2_1f4sh")
 
 [node name="Components" type="Node" parent="." unique_id=848099460]
 
-[node name="Colision Box" type="Area2D" parent="." unique_id=1198648277 node_paths=PackedStringArray("collison_shape")]
+[node name="Colision Box" type="Area2D" parent="." unique_id=1198648277 node_paths=PackedStringArray("collison_shape", "rigidbody")]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("3_pmci5")
 collison_shape = NodePath("Inter Bacteria Collision")
+rigidbody = NodePath("..")
 collision_radius = 40.0
-radius_zero_force = 40.0
+radius_zero_impulse = 70.0
+strength = 20.0
 
 [node name="Inter Bacteria Collision" type="CollisionShape2D" parent="Colision Box" unique_id=227159757]
 shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="BacteriaInfectableComponent" type="Area2D" parent="." unique_id=2013774716]
+visible = false
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("4_n257q")
+phage = ExtResource("5_8chf8")
+metadata/_custom_type_script = "uid://0glfygsrmc72"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BacteriaInfectableComponent" unique_id=979895286]
+shape = SubResource("CircleShape2D_57qmd")
+
+[connection signal="area_entered" from="BacteriaInfectableComponent" to="BacteriaInfectableComponent" method="_on_area_entered"]
