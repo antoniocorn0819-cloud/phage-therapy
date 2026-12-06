@@ -13,7 +13,12 @@ const LAUNCH_VELOCITY = 300
 @export var inner_phage_sprite: AnimatedSprite2D
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func post_ready() -> void:
+	
+	if current_state==States.infected:
+		on_infection()
+		infectable_component.on_infection()
+	
 	set_colors()
 	infectable_component.launch_phage.connect(launch_phage)
 	infectable_component.infected.connect(on_infection)
@@ -27,9 +32,9 @@ func set_colors():
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	match infectable_component.current_state:
-		infectable_component.States.infected:
+func post_process(delta: float) -> void:
+	match current_state:
+		States.infected:
 			var mouse_displacement: Vector2 = get_global_mouse_position() - global_position
 			inner_phage_sprite.rotation = mouse_displacement.angle()
 	
@@ -49,7 +54,9 @@ func launch_phage():
 	
 	# implement the phage explosion particles
 	infectable_component.explode(color, mouse_displacement.normalized())
-	attached_phage.explode(mouse_displacement.normalized())
+	
+	if attached_phage != null:
+		attached_phage.explode(mouse_displacement.normalized())
 	queue_free()
 
 

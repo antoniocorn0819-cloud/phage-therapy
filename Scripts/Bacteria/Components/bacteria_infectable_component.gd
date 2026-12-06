@@ -6,41 +6,68 @@ class_name BacteriaInfectableComponent extends Area2D
 
 @export var explosion_particles: PackedScene
 
+@export var BOOT_TIMER: float
+
+const WARN_TIME: float = 0.5
+
+
 signal infected
 
 signal launch_phage
 
 
-enum States {
-	uninfected,
-	infected,
+enum Infection_States {
+	none,
+	regular,
+	warned,
 	dormant
 }
 
-var current_state: States = States.uninfected
+var current_infection_state: Infection_States = Infection_States.none
 
+var timer
 
 
 func _ready() -> void:
 	area_entered.connect(on_infectable_area_entered)
+	timer = BOOT_TIMER
 
 
 func on_infectable_area_entered(area: Area2D) -> void:
-	if area is PhageAttackComponent and current_state == States.uninfected:
+	if area is PhageAttackComponent and bacteria.current_state == Bacteria.States.uninfected:
 		var attacking_phage: PhageAttackComponent = area
 		if attacking_phage.current_state == attacking_phage.States.active:
 			attacking_phage.disable_attack(bacteria)
-			current_state = States.infected
-			infected.emit()
+			on_infection()
 
+
+func on_infection():
+	bacteria.current_state = Bacteria.States.infected
+	infected.emit()
+	current_infection_state=Infection_States.regular
 
 func _physics_process(delta: float) -> void:
 	
-	match current_state:
-		States.infected:
+	match bacteria.current_state:
+		Bacteria.States.infected:
+			timer -= delta
 			if Input.is_action_just_pressed("ui_accept"):
-				launch_phage.emit()
-				current_state = States.dormant
+				launch_phage_local()
+
+	
+	match current_infection_state:
+		Infection_States.regular:
+			if timer < WARN_TIME:
+				bacteria.warn_launch()
+				current_infection_state = Infection_States.warned
+	
+	if timer < 0:
+		launch_phage_local()
+
+
+func launch_phage_local() -> void:
+	launch_phage.emit()
+	bacteria.current_state = Bacteria.States.dormant
 
 func explode(color: Color, direction:Vector2) -> void:
 	var particles: GPUParticles2D = explosion_particles.instantiate()

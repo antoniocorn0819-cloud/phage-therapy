@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://ctv2t1j1uag2h"]
+
+[ext_resource type="Script" uid="uid://daywjkfo4v7s6" path="res://Scripts/Game Logic/game.gd" id="1_qxrlw"]
+[ext_resource type="Script" uid="uid://dglxspgy53xtw" path="res://Scenes/bacteria_container.gd" id="2_3dryh"]
+[ext_resource type="Resource" uid="uid://ciincweg471po" path="res://Resources/bacteria_profile_array.tres" id="2_wowpa"]
+[ext_resource type="PackedScene" uid="uid://c8n7bpqc0vlpx" path="res://Scenes/Phage/defualt_phage.tscn" id="3_wrm1d"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wrm1d"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_3dryh"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wowpa"]
+normal = Vector2(-1, 0)
+
+[node name="Game" type="Node2D" unique_id=1342846990 node_paths=PackedStringArray("bacteria_manager")]
+script = ExtResource("1_qxrlw")
+bacteria_manager = NodePath("Bacteria Manager")
+bacteria_profile_array_resource = ExtResource("2_wowpa")
+
+[node name="Bacteria Manager" type="Node2D" parent="." unique_id=1053127690]
+script = ExtResource("2_3dryh")
+
+[node name="Boundaries" type="Node2D" parent="." unique_id=502654836]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Boundaries" unique_id=640577229]
+position = Vector2(640, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/StaticBody2D" unique_id=126401105]
+shape = SubResource("WorldBoundaryShape2D_g4v7s")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Boundaries" unique_id=2049615384]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/StaticBody2D2" unique_id=1213817671]
+position = Vector2(0, 320)
+shape = SubResource("WorldBoundaryShape2D_wrm1d")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Boundaries" unique_id=688343647]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/StaticBody2D3" unique_id=296308790]
+position = Vector2(0, 320)
+shape = SubResource("WorldBoundaryShape2D_3dryh")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Boundaries" unique_id=511041654]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/StaticBody2D4" unique_id=511149529]
+position = Vector2(640, 0)
+shape = SubResource("WorldBoundaryShape2D_wowpa")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1929796865]
+layer = -5
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=493748111]
+offset_right = 640.0
+offset_bottom = 320.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.012691682, 0.023887092, 0.028305791, 1)
+
+[node name="DefualtPhage" parent="." unique_id=1034398885 instance=ExtResource("3_wrm1d")]
+position = Vector2(232, 170)

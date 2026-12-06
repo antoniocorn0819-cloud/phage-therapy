@@ -19,10 +19,12 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func random_position() -> Vector2:
-	return Vector2.ZERO
+	return Vector2(randf_range(horizontal_spawn_range.x, horizontal_spawn_range.y), randf_range(vertical_spawn_range.x, vertical_spawn_range.y))
 
 
 func spawn_wave(count: int, profile: BacteriaProfileResource) -> void:
 	for i in count:
 		# iterates i times
-		pass
+		var new_bacteria: Bacteria = profile.scene.instantiate()
+		new_bacteria.global_position = random_position()
+		add_child(new_bacteria)

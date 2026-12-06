@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://lr5wblna7yn1" path="res://Scenes/Bacteria/fodder_bacteria.tscn" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://daywjkfo4v7s6" path="res://Scripts/Game Logic/game.gd" id="1_qxrlw"]
 [ext_resource type="Script" uid="uid://dglxspgy53xtw" path="res://Scenes/bacteria_container.gd" id="2_3dryh"]
+[ext_resource type="Resource" uid="uid://ciincweg471po" path="res://Resources/bacteria_profile_array.tres" id="2_wowpa"]
 [ext_resource type="PackedScene" uid="uid://c8n7bpqc0vlpx" path="res://Scenes/Phage/defualt_phage.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://bj8hjkgi7ctik" path="res://Scenes/Special Effects/bacterial_explosion.tscn" id="5_i6g32"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
 normal = Vector2(0, 1)
@@ -16,89 +18,17 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wowpa"]
 normal = Vector2(-1, 0)
 
-[node name="Game" type="Node2D" unique_id=1342846990]
+[node name="Game" type="Node2D" unique_id=1342846990 node_paths=PackedStringArray("bacteria_manager")]
 script = ExtResource("1_qxrlw")
+bacteria_manager = NodePath("Bacteria Manager")
+bacteria_profile_array_resource = ExtResource("2_wowpa")
 
 [node name="Bacteria Manager" type="Node2D" parent="." unique_id=1053127690]
 script = ExtResource("2_3dryh")
 
 [node name="FodderBacteria" parent="Bacteria Manager" unique_id=1087526798 instance=ExtResource("1_ebmjs")]
-position = Vector2(268, 143)
-
-[node name="FodderBacteria2" parent="Bacteria Manager" unique_id=97201286 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria3" parent="Bacteria Manager" unique_id=1058985439 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria4" parent="Bacteria Manager" unique_id=2088261874 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria5" parent="Bacteria Manager" unique_id=976122125 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria6" parent="Bacteria Manager" unique_id=338399769 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria7" parent="Bacteria Manager" unique_id=1118331735 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria8" parent="Bacteria Manager" unique_id=1211646520 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria9" parent="Bacteria Manager" unique_id=1538721456 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria10" parent="Bacteria Manager" unique_id=2147083535 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria11" parent="Bacteria Manager" unique_id=913760441 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria12" parent="Bacteria Manager" unique_id=1470923958 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria13" parent="Bacteria Manager" unique_id=1748644819 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria14" parent="Bacteria Manager" unique_id=1670971871 instance=ExtResource("1_ebmjs")]
-position = Vector2(268, 143)
-
-[node name="FodderBacteria15" parent="Bacteria Manager" unique_id=890335970 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria16" parent="Bacteria Manager" unique_id=1116841252 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria17" parent="Bacteria Manager" unique_id=1028046187 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria18" parent="Bacteria Manager" unique_id=1799627723 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria19" parent="Bacteria Manager" unique_id=583933652 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria20" parent="Bacteria Manager" unique_id=1820429517 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria21" parent="Bacteria Manager" unique_id=1312367701 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria22" parent="Bacteria Manager" unique_id=1185607444 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria23" parent="Bacteria Manager" unique_id=1594170637 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria24" parent="Bacteria Manager" unique_id=655764820 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria25" parent="Bacteria Manager" unique_id=1124084907 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
-
-[node name="FodderBacteria26" parent="Bacteria Manager" unique_id=1158866154 instance=ExtResource("1_ebmjs")]
-position = Vector2(278, 147)
+death_particles = ExtResource("5_i6g32")
+current_state = 2
 
 [node name="Boundaries" type="Node2D" parent="." unique_id=502654836]
 

@@ -69,6 +69,7 @@ ring_sprite = NodePath("Ring Sprite")
 inner_phage_sprite = NodePath("Inner Phage")
 color_1 = Color(0.30588236, 0.5176471, 0.34509805, 1)
 color_2 = Color(0.5058824, 0.6784314, 0.34509805, 1)
+fade_timer = 50.0
 
 [node name="Rigid Body Collision" type="CollisionShape2D" parent="." unique_id=1141727351]
 shape = SubResource("CircleShape2D_g4v7s")
@@ -100,6 +101,7 @@ script = ExtResource("4_n257q")
 phage = ExtResource("5_8chf8")
 bacteria = NodePath("..")
 explosion_particles = ExtResource("6_bj0rh")
+BOOT_TIMER = 1.0
 metadata/_custom_type_script = "uid://0glfygsrmc72"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BacteriaInfectableComponent" unique_id=979895286]
