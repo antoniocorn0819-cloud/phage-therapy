@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 c="*uid://rjdpf5fr6g0o"
+s="*uid://g7hyw51kpr5t"
 
 [display]
 

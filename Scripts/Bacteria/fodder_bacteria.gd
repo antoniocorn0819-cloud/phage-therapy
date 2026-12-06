@@ -49,6 +49,8 @@ func launch_phage():
 	new_phage.rotation = mouse_displacement.angle()
 	get_tree().root.add_child(new_phage)
 	
+	s.play_sound("shoot")
+	
 	# killing stage
 	
 	# implement the phage explosion particles
