@@ -6,13 +6,13 @@ class_name Bacteria extends RigidBody2D
 
 @export var fade_timer: float
 
-const READY_TIME: float = 0.75
+@export var READY_TIME: float = 0.75
 
-const END_FADE_IN_TIME: float = 1
+@export var END_FADE_IN_TIME: float = 1
 
-const START_FADE_OUT_TIME: float = 3
+@export var START_FADE_OUT_TIME: float = 3
 
-const DORMANT_TIME: float = 1
+@export var DORMANT_TIME: float = 1
 
 
 enum States {

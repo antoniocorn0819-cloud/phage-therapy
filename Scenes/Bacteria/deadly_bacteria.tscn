@@ -10,7 +10,7 @@ radius = 24.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
-radius = 20.0
+radius = 21.213203
 
 [node name="Deadly Bacteria" type="RigidBody2D" unique_id=1826761715 node_paths=PackedStringArray("ring_sprite", "kill_area")]
 collision_layer = 0
@@ -22,6 +22,9 @@ kill_area = NodePath("kill Area")
 color_1 = Color(0.8627451, 0, 0, 1)
 color_2 = Color(0.9600523, 0.25647753, 0.1882653, 1)
 fade_timer = 20.0
+READY_TIME = 1.8
+END_FADE_IN_TIME = 3.0
+START_FADE_OUT_TIME = 1.5
 metadata/_custom_type_script = "uid://byrh78n1ypfsy"
 
 [node name="Rigidbody Shape" type="CollisionShape2D" parent="." unique_id=205158844]
@@ -31,11 +34,13 @@ shape = SubResource("CircleShape2D_g4v7s")
 texture = ExtResource("2_cshga")
 
 [node name="BacteriaCollisionComponent" type="Area2D" parent="." unique_id=1684532985 node_paths=PackedStringArray("collison_shape", "rigidbody")]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("3_cshga")
 collison_shape = NodePath("CollisionShape2D")
 rigidbody = NodePath("..")
 collision_radius = 30.0
-radius_zero_impulse = 20.0
+radius_zero_impulse = 55.0
 strength = 30.0
 mass = 0.5
 metadata/_custom_type_script = "uid://dmj47nfw3bfud"
