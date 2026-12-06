@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b3pykw8mncgvu"]
+
+[ext_resource type="Script" uid="uid://ccbpkmsxw17w4" path="res://Scripts/Bacteria/deadly_bacteria.gd" id="1_13pu5"]
+[ext_resource type="Texture2D" uid="uid://ydbncxwkx5bl" path="res://Assets/Visual/Bacteria/bacteria_outline.png" id="2_cshga"]
+[ext_resource type="Script" uid="uid://dmj47nfw3bfud" path="res://Scripts/Bacteria/Components/bacteria_collision_component.gd" id="3_cshga"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
+radius = 20.0
+
+[node name="Deadly Bacteria" type="RigidBody2D" unique_id=1826761715 node_paths=PackedStringArray("ring_sprite", "kill_area")]
+collision_layer = 0
+gravity_scale = 0.0
+linear_damp = 0.5
+script = ExtResource("1_13pu5")
+ring_sprite = NodePath("Ring Sprite")
+kill_area = NodePath("kill Area")
+color_1 = Color(0.8627451, 0, 0, 1)
+color_2 = Color(0.9600523, 0.25647753, 0.1882653, 1)
+fade_timer = 20.0
+metadata/_custom_type_script = "uid://byrh78n1ypfsy"
+
+[node name="Rigidbody Shape" type="CollisionShape2D" parent="." unique_id=205158844]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Ring Sprite" type="Sprite2D" parent="." unique_id=2075320523]
+texture = ExtResource("2_cshga")
+
+[node name="BacteriaCollisionComponent" type="Area2D" parent="." unique_id=1684532985 node_paths=PackedStringArray("collison_shape", "rigidbody")]
+script = ExtResource("3_cshga")
+collison_shape = NodePath("CollisionShape2D")
+rigidbody = NodePath("..")
+collision_radius = 30.0
+radius_zero_impulse = 20.0
+strength = 30.0
+mass = 0.5
+metadata/_custom_type_script = "uid://dmj47nfw3bfud"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BacteriaCollisionComponent" unique_id=1015011664]
+shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="kill Area" type="Area2D" parent="." unique_id=1814056561]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kill Area" unique_id=511310168]
+shape = SubResource("CircleShape2D_57qmd")

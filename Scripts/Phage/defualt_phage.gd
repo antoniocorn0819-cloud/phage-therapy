@@ -11,6 +11,7 @@ var momentum_transfer_percentage: float = 0.15
 func _ready() -> void:
 	phage_attack_component.attach_phage.connect(attach_phage)
 	hitbox.body_entered.connect(on_touch_wall)
+	hitbox.area_entered.connect(on_touch_area)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -42,9 +43,11 @@ func attach_phage(bacteria: Bacteria):
 
 func on_touch_wall(body: Node):
 	explode(linear_velocity.normalized())
-	print(linear_velocity.normalized())
-	queue_free()
+	handle_death()
 
+func on_touch_area(area: Node):
+	explode(linear_velocity.normalized())
+	handle_death()
 
 @export var phage_explosion_particles: PackedScene
 
@@ -57,3 +60,7 @@ func explode(direction: Vector2) -> void:
 	
 	get_tree().root.add_child(particles)
 	particles.global_position = global_position + (direction*20)
+
+
+func handle_death():
+	queue_free()

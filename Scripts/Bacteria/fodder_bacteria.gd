@@ -24,7 +24,6 @@ func post_ready() -> void:
 	infectable_component.infected.connect(on_infection)
 	
 	# setting colors
-	ring_sprite.self_modulate = _generate_color()
 
 func set_colors():
 	color = _generate_color()
@@ -61,4 +60,5 @@ func launch_phage():
 
 
 func on_infection():
+	#SFX
 	inner_phage_sprite.play("infected") 

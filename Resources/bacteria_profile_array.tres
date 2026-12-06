@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cspqx4wxwqas6" path="res://Scripts/Game Logic/Resource Scripts/bacteria_profile.gd" id="1_85883"]
 [ext_resource type="PackedScene" uid="uid://lr5wblna7yn1" path="res://Scenes/Bacteria/fodder_bacteria.tscn" id="2_u14aw"]
 [ext_resource type="Script" uid="uid://bw86hhyqqbuxf" path="res://Scripts/Game Logic/Resource Scripts/bacteria_profile_array.gd" id="2_y4jhr"]
+[ext_resource type="PackedScene" uid="uid://b3pykw8mncgvu" path="res://Scenes/Bacteria/deadly_bacteria.tscn" id="3_u14aw"]
 
 [sub_resource type="Resource" id="Resource_dioac"]
 script = ExtResource("1_85883")
@@ -10,9 +11,16 @@ scene = ExtResource("2_u14aw")
 infectable_spawn_cap_value = 2
 metadata/_custom_type_script = "uid://cspqx4wxwqas6"
 
+[sub_resource type="Resource" id="Resource_rgc1h"]
+script = ExtResource("1_85883")
+scene = ExtResource("3_u14aw")
+hazard_spawn_cap_value = 1
+metadata/_custom_type_script = "uid://cspqx4wxwqas6"
+
 [resource]
 script = ExtResource("2_y4jhr")
 dictionary = Dictionary[int, ExtResource("1_85883")]({
-0: SubResource("Resource_dioac")
+0: SubResource("Resource_dioac"),
+1: SubResource("Resource_rgc1h")
 })
 metadata/_custom_type_script = "uid://bw86hhyqqbuxf"

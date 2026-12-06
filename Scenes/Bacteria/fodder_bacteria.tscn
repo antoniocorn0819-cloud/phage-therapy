@@ -88,7 +88,7 @@ collison_shape = NodePath("Inter Bacteria Collision")
 rigidbody = NodePath("..")
 collision_radius = 40.0
 radius_zero_impulse = 70.0
-strength = 20.0
+strength = 50.0
 
 [node name="Inter Bacteria Collision" type="CollisionShape2D" parent="Colision Box" unique_id=227159757]
 shape = SubResource("CircleShape2D_yf5fn")
