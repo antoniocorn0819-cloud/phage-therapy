@@ -15,4 +15,3 @@ func disable_attack(bacteria: Bacteria):
 	if current_state == States.active:
 		attach_phage.emit(bacteria)
 		current_state = States.dormant
-	

@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://ds7nmi4jt700p" path="res://Scripts/Phage/defualt_phage.gd" id="1_7u0es"]
 [ext_resource type="Texture2D" uid="uid://cig7887unhsa4" path="res://Assets/Visual/Phage/phage.png" id="2_7u0es"]
 [ext_resource type="PackedScene" uid="uid://4gki586k6sym" path="res://Scenes/Special Effects/attached_phage.tscn" id="2_aff5s"]
+[ext_resource type="PackedScene" uid="uid://di15h3digxiu3" path="res://Scenes/Special Effects/phage_explosion.tscn" id="3_k1feb"]
 [ext_resource type="Script" uid="uid://wjxrsp4fjdrh" path="res://Scripts/Phage/Components/phage_attack_component.gd" id="3_nm80r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 7.0
+radius = 6.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -22,13 +23,21 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
 radius = 8.0
 
-[node name="DefualtPhage" type="RigidBody2D" unique_id=1034398885 node_paths=PackedStringArray("phage_attack_component")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_64ukw"]
+radius = 8.062258
+
+[node name="DefualtPhage" type="RigidBody2D" unique_id=1034398885 node_paths=PackedStringArray("phage_attack_component", "hitbox")]
 z_index = -3
 collision_layer = 0
 gravity_scale = 0.0
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 5
 script = ExtResource("1_7u0es")
 phage_attack_component = NodePath("Attack Area")
 attached_phage_scene = ExtResource("2_aff5s")
+hitbox = NodePath("Hitbox")
+phage_explosion_particles = ExtResource("3_k1feb")
 metadata/_custom_type_script = "uid://uvu7o4glqxjn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=651906126]
@@ -48,5 +57,11 @@ phage_reference = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack Area" unique_id=249692153]
 shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=584403069]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=28706017]
+shape = SubResource("CircleShape2D_64ukw")
 
 [connection signal="area_entered" from="Attack Area" to="." method="_on_attack_area_area_entered"]

@@ -6,9 +6,11 @@ var momentum_transfer_percentage: float = 0.15
 @export var phage_attack_component: PhageAttackComponent
 @export var attached_phage_scene: PackedScene
 
+@export var hitbox: Area2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	phage_attack_component.attach_phage.connect(attach_phage)
+	hitbox.body_entered.connect(on_touch_wall)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -36,3 +38,22 @@ func attach_phage(bacteria: Bacteria):
 	attached_phage.global_position = global_position
 	attached_phage.self_modulate = Color.WHITE
 	queue_free()
+
+
+func on_touch_wall(body: Node):
+	explode(linear_velocity.normalized())
+	print(linear_velocity.normalized())
+	queue_free()
+
+
+@export var phage_explosion_particles: PackedScene
+
+func explode(direction: Vector2) -> void:
+	var particles: GPUParticles2D = phage_explosion_particles.instantiate()
+	particles.emitting = true
+	particles.finished.connect(particles.queue_free)
+	particles.process_material.direction = Vector3(-direction.x, -direction.y, 0)
+
+	
+	get_tree().root.add_child(particles)
+	particles.global_position = global_position + (direction*20)

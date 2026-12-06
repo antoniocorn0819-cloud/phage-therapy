@@ -47,4 +47,4 @@ frame = 3
 frame_progress = 1.0
 offset = Vector2(-9, 0)
 script = ExtResource("2_64ukw")
-phage_explosion_particles = ExtResource("3_64ukw")
+attached_phage_explosion_particles = ExtResource("3_64ukw")
