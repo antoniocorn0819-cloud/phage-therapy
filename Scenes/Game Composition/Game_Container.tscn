@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://ppewn74deha1" path="res://Assets/Visual/UI/regular score.png" id="5_nodpk"]
 [ext_resource type="Texture2D" uid="uid://do0cupwrcwo7q" path="res://Assets/Visual/UI/again button.png" id="7_oxjqj"]
 [ext_resource type="Texture2D" uid="uid://c5s6hne457omh" path="res://Assets/Visual/UI/menu button.png" id="8_j4qiy"]
+[ext_resource type="Texture2D" uid="uid://btikp3k4j5v64" path="res://Assets/Visual/UI/again button hover.png" id="8_srgwi"]
+[ext_resource type="Texture2D" uid="uid://ckwmu1u5vmyt7" path="res://Assets/Visual/UI/menu button hover.png" id="10_05a17"]
 
 [sub_resource type="Animation" id="Animation_i1duv"]
 length = 0.001
@@ -33,7 +35,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.1]
+"values": [1.5]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -45,7 +47,19 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.1]
+"values": [1.5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..:game_over")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_1fqkj"]
@@ -73,7 +87,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.3, 1.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [1.1, 0.5]
+"values": [1.5, 0.5]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -85,7 +99,19 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0.3, 1.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [1.1, 0.5]
+"values": [1.5, 0.5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..:game_over")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8468k"]
@@ -127,9 +153,9 @@ libraries/ = SubResource("AnimationLibrary_8468k")
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=58793777]
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 1.1
+anchor_top = 1.5
 anchor_right = 0.5
-anchor_bottom = 1.1
+anchor_bottom = 1.5
 offset_left = -20.0
 offset_top = -20.0
 offset_right = 20.0
@@ -215,8 +241,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture_normal = ExtResource("7_oxjqj")
+texture_hover = ExtResource("8_srgwi")
 
 [node name="Menu Button" type="TextureButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1862839699]
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("8_j4qiy")
+texture_hover = ExtResource("10_05a17")
+
+[connection signal="button_down" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Again Button" to="." method="_on_again_button_button_down"]
