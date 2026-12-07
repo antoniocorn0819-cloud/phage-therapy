@@ -44,6 +44,7 @@ func on_infectable_area_entered(area: Area2D) -> void:
 func on_infection():
 	bacteria.current_state = Bacteria.States.infected
 	infected.emit()
+	b.phage_count_changed.emit(1)
 	current_infection_state=Infection_States.regular
 
 func _physics_process(delta: float) -> void:

@@ -38,7 +38,7 @@ func attach_phage(bacteria: Bacteria):
 	
 	attached_phage.global_position = global_position
 	attached_phage.self_modulate = Color.WHITE
-	queue_free()
+	handle_infection()
 
 
 func on_touch_wall(body: Node):
@@ -60,7 +60,3 @@ func explode(direction: Vector2) -> void:
 	
 	get_tree().root.add_child(particles)
 	particles.global_position = global_position + (direction*20)
-
-
-func handle_death():
-	queue_free()

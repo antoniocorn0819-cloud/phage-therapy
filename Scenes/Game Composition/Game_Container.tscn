@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://6qvuffm87pdb"]
+
+[ext_resource type="Script" uid="uid://rvkhocyd0mfs" path="res://Scripts/Game Logic/game_container.gd" id="1_5q1ep"]
+[ext_resource type="PackedScene" uid="uid://ctv2t1j1uag2h" path="res://Scenes/Game Composition/game.tscn" id="1_t3bu5"]
+[ext_resource type="Theme" uid="uid://t5mc33p2rxgt" path="res://Resources/project_theme.tres" id="3_8468k"]
+[ext_resource type="Texture2D" uid="uid://iqvo2ywgcsly" path="res://Assets/Visual/UI/game over.png" id="3_i1duv"]
+[ext_resource type="Texture2D" uid="uid://ci031ku61osqt" path="res://Assets/Visual/UI/high score.png" id="5_eo5c6"]
+[ext_resource type="Texture2D" uid="uid://ppewn74deha1" path="res://Assets/Visual/UI/regular score.png" id="5_nodpk"]
+[ext_resource type="Texture2D" uid="uid://do0cupwrcwo7q" path="res://Assets/Visual/UI/again button.png" id="7_oxjqj"]
+[ext_resource type="Texture2D" uid="uid://c5s6hne457omh" path="res://Assets/Visual/UI/menu button.png" id="8_j4qiy"]
+
+[sub_resource type="Animation" id="Animation_i1duv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.85882354, 1, 0.89411765, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:anchor_top")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PanelContainer:anchor_bottom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.1]
+}
+
+[sub_resource type="Animation" id="Animation_1fqkj"]
+resource_name = "game_over"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.3, 1.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.85882354, 1, 0.89411765, 0), Color(0.85882354, 1, 0.89411765, 0.105882354)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:anchor_top")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.1, 0.5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PanelContainer:anchor_bottom")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3, 1.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.1, 0.5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8468k"]
+_data = {
+&"RESET": SubResource("Animation_i1duv"),
+&"game_over": SubResource("Animation_1fqkj")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8468k"]
+bg_color = Color(0.05490196, 0.06666667, 0.0627451, 0.65882355)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="GameContainer" type="Node" unique_id=140628725 node_paths=PackedStringArray("game_over_animation_player")]
+script = ExtResource("1_5q1ep")
+game_over_animation_player = NodePath("CanvasLayer/AnimationPlayer")
+
+[node name="Game" parent="." unique_id=1342846990 instance=ExtResource("1_t3bu5")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=223419072]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=471822170]
+offset_right = 640.0
+offset_bottom = 320.0
+color = Color(0.85882354, 1, 0.89411765, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer" unique_id=920521611]
+libraries/ = SubResource("AnimationLibrary_8468k")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=58793777]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.1
+anchor_right = 0.5
+anchor_bottom = 1.1
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_8468k")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer" unique_id=1707812610]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer" unique_id=1675721354]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1533909604]
+layout_mode = 2
+texture = ExtResource("3_i1duv")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1163830957]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=639597380]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8468k")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=1381921702]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer" unique_id=1391199692]
+layout_mode = 2
+texture = ExtResource("5_nodpk")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer" unique_id=328533273]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/PanelContainer" unique_id=1814250877]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_right = 2
+
+[node name="Score" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=1933592208]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "6767"
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=54394201]
+layout_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2127125645]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2" unique_id=1445308620]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/HBoxContainer" unique_id=1612222894]
+layout_mode = 2
+texture = ExtResource("5_eo5c6")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/HBoxContainer" unique_id=830582116]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/HBoxContainer/PanelContainer" unique_id=261530715]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_right = 2
+
+[node name="High Score" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/HBoxContainer/PanelContainer/MarginContainer" unique_id=1447010727]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "6767"
+
+[node name="Again Button" type="TextureButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1596026431]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_oxjqj")
+
+[node name="Menu Button" type="TextureButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1862839699]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("8_j4qiy")

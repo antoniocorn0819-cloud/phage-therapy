@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bcxvtgvnahaqy"]
+
+[ext_resource type="Script" uid="uid://cxjdkearyafna" path="res://Scripts/Game Logic/scene_transition.gd" id="1_tevjh"]
+
+[sub_resource type="Animation" id="Animation_55lsk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tevjh"]
+resource_name = "transition"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0.03529412, 0.023529412, 0), Color(7.52043e-09, 0.035811108, 0.022629317, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oqn08"]
+_data = {
+&"RESET": SubResource("Animation_55lsk"),
+&"transition": SubResource("Animation_tevjh")
+}
+
+[node name="SceneTransition" type="CanvasLayer" unique_id=908811645 node_paths=PackedStringArray("animator")]
+script = ExtResource("1_tevjh")
+animator = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1781682630]
+libraries/ = SubResource("AnimationLibrary_oqn08")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2124817912]
+offset_right = 640.0
+offset_bottom = 320.0
+color = Color(1, 1, 1, 0)

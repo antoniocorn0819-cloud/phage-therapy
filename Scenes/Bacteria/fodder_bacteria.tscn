@@ -70,8 +70,8 @@ inner_phage_sprite = NodePath("Inner Phage")
 color_1 = Color(0.30588236, 0.5176471, 0.34509805, 1)
 color_2 = Color(0.5058824, 0.6784314, 0.34509805, 1)
 fade_timer = 50.0
-READY_TIME = 1.6
-END_FADE_IN_TIME = 2.0
+READY_TIME = 0.8
+END_FADE_IN_TIME = 1.6
 
 [node name="Rigid Body Collision" type="CollisionShape2D" parent="." unique_id=1141727351]
 shape = SubResource("CircleShape2D_g4v7s")

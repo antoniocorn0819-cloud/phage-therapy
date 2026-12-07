@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://lr5wblna7yn1" path="res://Scenes/Bacteria/fodder_bacteria.tscn" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://daywjkfo4v7s6" path="res://Scripts/Game Logic/game.gd" id="1_qxrlw"]
-[ext_resource type="Script" uid="uid://dglxspgy53xtw" path="res://Scenes/bacteria_container.gd" id="2_3dryh"]
+[ext_resource type="Script" uid="uid://dglxspgy53xtw" path="res://Scripts/Game Logic/bacteria_container.gd" id="2_3dryh"]
 [ext_resource type="Resource" uid="uid://ciincweg471po" path="res://Resources/bacteria_profile_array.tres" id="2_wowpa"]
 [ext_resource type="PackedScene" uid="uid://bj8hjkgi7ctik" path="res://Scenes/Special Effects/bacterial_explosion.tscn" id="5_i6g32"]
 

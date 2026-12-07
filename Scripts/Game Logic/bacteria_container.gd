@@ -4,8 +4,9 @@ class_name BacteriaManager extends Node2D
 # main complication is going to be spawning things
 # and keeping track once things die
 
-var infectable_spawn_count: int
-var hazard_spawn_count:int
+var infectable_spawn_count: int = 0
+var hazard_spawn_count:int = 0
+var phage_count: int = 1
 
 var infectable_spawn_cap: int = 15
 var hazard_spawn_cap: int = 15
@@ -16,7 +17,8 @@ var vertical_spawn_range: Vector2 = Vector2(30, 290)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	b.phage_count_changed.connect(on_change_phage_count)
+	b.phage_killed.connect(on_phage_killed)
 
 func random_position() -> Vector2:
 	return Vector2(randf_range(horizontal_spawn_range.x, horizontal_spawn_range.y), randf_range(vertical_spawn_range.x, vertical_spawn_range.y))
@@ -28,3 +30,11 @@ func spawn_wave(count: int, profile: BacteriaProfileResource) -> void:
 		var new_bacteria: Bacteria = profile.scene.instantiate()
 		new_bacteria.global_position = random_position()
 		add_child(new_bacteria)
+
+func on_change_phage_count(change:int):
+	phage_count += change
+
+func on_phage_killed():
+	if phage_count <= 0:
+		b.game_over.emit()
+		print("it's game over")

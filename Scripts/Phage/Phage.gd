@@ -9,3 +9,12 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func handle_infection():
+	b.phage_count_changed.emit(-1)
+	queue_free()
+
+func handle_death():
+	b.phage_count_changed.emit(-1)
+	b.phage_killed.emit()
+	queue_free()
