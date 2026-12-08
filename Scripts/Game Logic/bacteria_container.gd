@@ -4,6 +4,9 @@ class_name BacteriaManager extends Node2D
 # main complication is going to be spawning things
 # and keeping track once things die
 
+
+signal tally
+
 var infectable_spawn_count: int = 0
 var hazard_spawn_count:int = 0
 var phage_count: int = 1
@@ -29,6 +32,13 @@ func spawn_wave(count: int, profile: BacteriaProfileResource) -> void:
 		# iterates i times
 		var new_bacteria: Bacteria = profile.scene.instantiate()
 		new_bacteria.global_position = random_position()
+		new_bacteria.profile = profile
+		infectable_spawn_count += profile.infectable_spawn_cap_value
+		hazard_spawn_count += profile.hazard_spawn_cap_value
+		
+		new_bacteria.destroyed.connect(on_bacteria_destroyed)
+		new_bacteria.tally.connect(on_tally)
+		
 		add_child(new_bacteria)
 
 func on_change_phage_count(change:int):
@@ -37,4 +47,11 @@ func on_change_phage_count(change:int):
 func on_phage_killed():
 	if phage_count <= 0:
 		b.game_over.emit()
-		print("it's game over")
+
+func on_bacteria_destroyed(profile: BacteriaProfileResource):
+	infectable_spawn_count -= profile.infectable_spawn_cap_value
+	hazard_spawn_count -= profile.hazard_spawn_cap_value
+	print(str(infectable_spawn_count) + ", " + str(hazard_spawn_count))
+
+func on_tally(points: int):
+	tally.emit(points)

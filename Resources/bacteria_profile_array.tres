@@ -15,6 +15,7 @@ metadata/_custom_type_script = "uid://cspqx4wxwqas6"
 script = ExtResource("1_85883")
 scene = ExtResource("3_u14aw")
 hazard_spawn_cap_value = 1
+points = 0
 metadata/_custom_type_script = "uid://cspqx4wxwqas6"
 
 [resource]

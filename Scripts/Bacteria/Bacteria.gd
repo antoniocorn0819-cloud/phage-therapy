@@ -1,5 +1,7 @@
 class_name Bacteria extends RigidBody2D
 
+@export var profile: BacteriaProfileResource
+
 @export var color_1: Color
 
 @export var color_2: Color
@@ -25,7 +27,9 @@ enum States {
 
 var is_warned_of_launch: bool = false
 
+signal tally
 
+signal destroyed
 
 @export var current_state: Bacteria.States = Bacteria.States.spawning
 
@@ -91,8 +95,15 @@ func post_process(delta: float) -> void:
 func post_ready() -> void:
 	pass
 
+func handle_points() -> void:
+	if profile != null:
+		tally.emit(profile.points)
+		
+
 func handle_destruction():
-	print(fade_timer)
+	if profile != null:
+		print("what")
+		destroyed.emit(profile)
 	queue_free()
 
 func warn_launch():

@@ -52,13 +52,14 @@ func launch_phage():
 	s.play_sound("shoot")
 	
 	# killing stage
+	handle_points()
 	
 	# implement the phage explosion particles
 	infectable_component.explode(color, mouse_displacement.normalized())
 	
 	if attached_phage != null:
 		attached_phage.explode(mouse_displacement.normalized())
-	queue_free()
+	handle_destruction()
 
 
 func on_infection():
