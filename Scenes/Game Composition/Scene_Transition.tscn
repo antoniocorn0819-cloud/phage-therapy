@@ -19,7 +19,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_tevjh"]
 resource_name = "transition"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -40,6 +40,7 @@ _data = {
 }
 
 [node name="SceneTransition" type="CanvasLayer" unique_id=908811645 node_paths=PackedStringArray("animator")]
+layer = 12
 script = ExtResource("1_tevjh")
 animator = NodePath("AnimationPlayer")
 
@@ -49,4 +50,5 @@ libraries/ = SubResource("AnimationLibrary_oqn08")
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2124817912]
 offset_right = 640.0
 offset_bottom = 320.0
+mouse_filter = 2
 color = Color(1, 1, 1, 0)

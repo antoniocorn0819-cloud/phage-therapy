@@ -141,6 +141,7 @@ game_over_animation_player = NodePath("CanvasLayer/AnimationPlayer")
 [node name="Game" parent="." unique_id=1342846990 instance=ExtResource("1_t3bu5")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=223419072]
+layer = 5
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=471822170]
 offset_right = 640.0

@@ -1,4 +1,6 @@
-extends Node2D
+class_name game_manager extends Node2D
+
+@export var score_label: Label
 
 @export var bacteria_manager: BacteriaManager
 
@@ -26,3 +28,8 @@ func _process(delta: float) -> void:
 
 func add_points(points:int) -> void:
 	round_points += points
+	update_score()
+
+
+func update_score():
+	score_label.text = str(round_points)

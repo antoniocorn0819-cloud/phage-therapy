@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dglxspgy53xtw" path="res://Scripts/Game Logic/bacteria_container.gd" id="2_3dryh"]
 [ext_resource type="Resource" uid="uid://ciincweg471po" path="res://Resources/bacteria_profile_array.tres" id="2_wowpa"]
 [ext_resource type="PackedScene" uid="uid://bj8hjkgi7ctik" path="res://Scenes/Special Effects/bacterial_explosion.tscn" id="5_i6g32"]
+[ext_resource type="Theme" uid="uid://t5mc33p2rxgt" path="res://Resources/project_theme.tres" id="6_8ws7j"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
 normal = Vector2(0, 1)
@@ -17,8 +18,9 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wowpa"]
 normal = Vector2(-1, 0)
 
-[node name="Game" type="Node2D" unique_id=1342846990 node_paths=PackedStringArray("bacteria_manager")]
+[node name="Game" type="Node2D" unique_id=1342846990 node_paths=PackedStringArray("score_label", "bacteria_manager")]
 script = ExtResource("1_qxrlw")
+score_label = NodePath("CanvasLayer/PanelContainer/MarginContainer/Score Label")
 bacteria_manager = NodePath("Bacteria Manager")
 bacteria_profile_array_resource = ExtResource("2_wowpa")
 
@@ -65,3 +67,29 @@ offset_bottom = 320.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color(0.012691682, 0.023887092, 0.028305791, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=471001069]
+layer = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=414466126]
+custom_minimum_size = Vector2(10, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10.0
+offset_right = 10.0
+offset_bottom = 21.0
+grow_horizontal = 2
+theme = ExtResource("6_8ws7j")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer" unique_id=1731400281]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="Score Label" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer" unique_id=749830112]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 1
