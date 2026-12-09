@@ -43,6 +43,7 @@ func spawn_wave(count: int, profile: BacteriaProfileResource) -> void:
 
 func on_change_phage_count(change:int):
 	phage_count += change
+	print("phage_count" + str(phage_count))
 
 func on_phage_killed():
 	if phage_count <= 0:
@@ -51,7 +52,7 @@ func on_phage_killed():
 func on_bacteria_destroyed(profile: BacteriaProfileResource):
 	infectable_spawn_count -= profile.infectable_spawn_cap_value
 	hazard_spawn_count -= profile.hazard_spawn_cap_value
-	print(str(infectable_spawn_count) + ", " + str(hazard_spawn_count))
+	# print(str(infectable_spawn_count) + ", " + str(hazard_spawn_count))
 
 func on_tally(points: int):
 	tally.emit(points)

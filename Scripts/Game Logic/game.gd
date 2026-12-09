@@ -1,4 +1,4 @@
-class_name game_manager extends Node2D
+class_name GameManager extends Node2D
 
 @export var score_label: Label
 
@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 	temp_timer += delta
 	if temp_timer > 2:
 		temp_timer = 0
-		bacteria_manager.spawn_wave(2, bacteria_profile_array_resource.dictionary.get(c.BacteriaTypes.fodder))
+		bacteria_manager.spawn_wave(20, bacteria_profile_array_resource.dictionary.get(c.BacteriaTypes.fodder))
 		bacteria_manager.spawn_wave(1, bacteria_profile_array_resource.dictionary.get(c.BacteriaTypes.deadly))
 
 func add_points(points:int) -> void:

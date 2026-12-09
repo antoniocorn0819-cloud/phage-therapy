@@ -44,7 +44,6 @@ func on_infectable_area_entered(area: Area2D) -> void:
 func on_infection():
 	bacteria.current_state = Bacteria.States.infected
 	infected.emit()
-	b.phage_count_changed.emit(1)
 	current_infection_state=Infection_States.regular
 
 func _physics_process(delta: float) -> void:
@@ -54,6 +53,9 @@ func _physics_process(delta: float) -> void:
 			timer -= delta
 			if Input.is_action_just_pressed("ui_accept"):
 				launch_phage_local()
+				# Return is important, otherwise duplication
+				# Cannot be called twice or else bugs happen
+				return
 
 	
 	match current_infection_state:
@@ -64,11 +66,13 @@ func _physics_process(delta: float) -> void:
 	
 	if timer < 0:
 		launch_phage_local()
+		# Return is important, otherwise duplication
+		return
 
 
 func launch_phage_local() -> void:
-	launch_phage.emit()
 	bacteria.current_state = Bacteria.States.dormant
+	launch_phage.emit()
 
 func explode(color: Color, direction:Vector2) -> void:
 	var particles: GPUParticles2D = explosion_particles.instantiate()

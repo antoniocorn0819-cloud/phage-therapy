@@ -15,6 +15,8 @@ radius = 21.213203
 [node name="Deadly Bacteria" type="RigidBody2D" unique_id=1826761715 node_paths=PackedStringArray("ring_sprite", "kill_area")]
 collision_layer = 0
 gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 10
 linear_damp = 0.5
 script = ExtResource("1_13pu5")
 ring_sprite = NodePath("Ring Sprite")

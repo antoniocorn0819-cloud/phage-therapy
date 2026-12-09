@@ -16,6 +16,7 @@ class_name Bacteria extends RigidBody2D
 
 @export var DORMANT_TIME: float = 1
 
+@export var WALL_TIME_SCALE: float = 50
 
 enum States {
 	spawning,
@@ -63,15 +64,22 @@ func _physics_process(delta: float) -> void:
 				current_state = States.uninfected
 		
 		States.uninfected:
+			# deals with wall stuff
+			if get_colliding_bodies().size() > 0 and timer > START_FADE_OUT_TIME:
+				timer -= delta * WALL_TIME_SCALE
+				if timer < START_FADE_OUT_TIME:
+					timer=START_FADE_OUT_TIME
+				
+			# important, 
 			timer -= delta
 			
 			if fade_timer-timer <= END_FADE_IN_TIME:
 				modulate.a = (fade_timer-timer)/END_FADE_IN_TIME
 			
-			if timer < START_FADE_OUT_TIME:
+			if timer <= START_FADE_OUT_TIME:
 				modulate.a = timer/START_FADE_OUT_TIME
 			
-			if timer < DORMANT_TIME:
+			if timer <= DORMANT_TIME:
 				current_state = States.dormant
 			
 		States.infected:
@@ -82,7 +90,8 @@ func _physics_process(delta: float) -> void:
 			if timer < START_FADE_OUT_TIME:
 				modulate.a = timer/START_FADE_OUT_TIME
 			if timer <= 0 :
-				handle_destruction()
+				# pretty sure unifected
+				handle_destruction(false)
 	if is_warned_of_launch:
 		modulate.r += 1 * delta
 		modulate.b -= 1 * delta
@@ -100,10 +109,12 @@ func handle_points() -> void:
 		tally.emit(profile.points)
 		
 
-func handle_destruction():
+func handle_destruction(was_infected: bool):
 	if profile != null:
-		print("what")
 		destroyed.emit(profile)
+	if was_infected == true:
+		print("bacteria demolished with phage")
+		b.phage_count_changed.emit(-1)
 	queue_free()
 
 func warn_launch():

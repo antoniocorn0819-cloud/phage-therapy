@@ -48,6 +48,8 @@ func launch_phage():
 	new_phage.linear_velocity = mouse_displacement.normalized() * LAUNCH_VELOCITY
 	new_phage.rotation = mouse_displacement.angle()
 	get_tree().root.add_child(new_phage)
+	# print("phage launched")
+	b.phage_count_changed.emit(1)
 	
 	s.play_sound("shoot")
 	
@@ -59,7 +61,9 @@ func launch_phage():
 	
 	if attached_phage != null:
 		attached_phage.explode(mouse_displacement.normalized())
-	handle_destruction()
+	
+	
+	handle_destruction(true)
 
 
 func on_infection():
