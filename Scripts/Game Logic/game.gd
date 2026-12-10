@@ -9,26 +9,58 @@ class_name GameManager extends Node2D
 var round_points: int = 0
 var temp_timer: float = 0
 
+var infectable_wave: NewWaveResource
+
+var hazard_wave: NewWaveResource
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	bacteria_manager.tally.connect(add_points)
-	bacteria_manager.spawn_wave(8, bacteria_profile_array_resource.dictionary.get(c.BacteriaTypes.fodder))
-	bacteria_manager.spawn_wave(3, bacteria_profile_array_resource.dictionary.get(c.BacteriaTypes.deadly))
+	
+	infectable_wave = generate_new_infectable_wave()
+	hazard_wave = generate_new_hazard_wave()
 	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
-	temp_timer += delta
-	if temp_timer > 2:
-		temp_timer = 0
-		bacteria_manager.spawn_wave(20, bacteria_profile_array_resource.dictionary.get(c.BacteriaTypes.fodder))
-		bacteria_manager.spawn_wave(1, bacteria_profile_array_resource.dictionary.get(c.BacteriaTypes.deadly))
+	# generate new waves
+	
+	if bacteria_manager.infectable_spawn_count + infectable_wave.spawn_cap_value <= bacteria_manager.infectable_spawn_cap:
+		bacteria_manager.spawn_wave(infectable_wave)
+		infectable_wave = generate_new_infectable_wave()
+	
+	if bacteria_manager.hazard_spawn_count + hazard_wave.spawn_cap_value <= bacteria_manager.hazard_spawn_cap:
+		bacteria_manager.spawn_wave(hazard_wave)
+		hazard_wave = generate_new_hazard_wave()
+		
+		
 
 func add_points(points:int) -> void:
 	round_points += points
 	update_score()
+
+
+func generate_new_infectable_wave() -> NewWaveResource:
+	var wave: NewWaveResource = NewWaveResource.new()
+	wave.profile = bacteria_profile_array_resource.dictionary.get(c.BacteriaTypes.fodder)
+	wave.spawn_count = 5
+	wave.moving_percentage = 0.3
+	wave.spawn_cap_value = wave.spawn_count * wave.profile.infectable_spawn_cap_value
+	
+	return wave
+
+
+func generate_new_hazard_wave() -> NewWaveResource:
+	var wave: NewWaveResource = NewWaveResource.new()
+	wave.profile = bacteria_profile_array_resource.dictionary.get(c.BacteriaTypes.deadly)
+	wave.spawn_count = 5
+	wave.moving_percentage = 0.3
+	wave.spawn_cap_value = wave.spawn_count * wave.profile.infectable_spawn_cap_value
+	
+	return wave
 
 
 func update_score():

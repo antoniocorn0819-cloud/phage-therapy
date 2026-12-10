@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="Resource_dioac"]
 script = ExtResource("1_85883")
 scene = ExtResource("2_u14aw")
-infectable_spawn_cap_value = 2
+infectable_spawn_cap_value = 1
 metadata/_custom_type_script = "uid://cspqx4wxwqas6"
 
 [sub_resource type="Resource" id="Resource_rgc1h"]

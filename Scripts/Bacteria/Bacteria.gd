@@ -26,11 +26,17 @@ enum States {
 	warned,
 }
 
+var is_moving_bacteria: bool = false
+
+var desired_velocity: Vector2 = Vector2(0, 0)
+
 var is_warned_of_launch: bool = false
 
 signal tally
 
 signal destroyed
+
+@export var ACCELERATION: float = 100
 
 @export var current_state: Bacteria.States = Bacteria.States.spawning
 
@@ -55,6 +61,16 @@ func _ready() -> void:
 	post_ready()
 
 func _physics_process(delta: float) -> void:
+	
+	# for moving bacteria
+	
+	if is_moving_bacteria and current_state != States.spawning and States.dormant != States.spawning:
+		linear_velocity = Vector2(move_toward(linear_velocity.x, desired_velocity.x, delta * ACCELERATION), move_toward(linear_velocity.y, desired_velocity.y, delta * ACCELERATION))
+	
+	
+	
+	
+	
 	match current_state:
 		States.spawning:
 			timer -= delta
@@ -113,7 +129,7 @@ func handle_destruction(was_infected: bool):
 	if profile != null:
 		destroyed.emit(profile)
 	if was_infected == true:
-		print("bacteria demolished with phage")
+		# print("bacteria demolished with phage")
 		b.phage_count_changed.emit(-1)
 	queue_free()
 

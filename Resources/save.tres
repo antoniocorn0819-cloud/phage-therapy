@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SaveDataResource" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game Logic/Resource Scripts/save_data_resource.gd" id="1_ig8bi"]
+
+[resource]
+script = ExtResource("1_ig8bi")
+high_score = 11
+metadata/_custom_type_script = "uid://djghkwnelihj4"

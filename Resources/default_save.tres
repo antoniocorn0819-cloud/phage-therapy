@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SaveDataResource" format=3 uid="uid://j4iskdpqeot5"]
+
+[ext_resource type="Script" uid="uid://djghkwnelihj4" path="res://Scripts/Game Logic/Resource Scripts/save_data_resource.gd" id="1_youkp"]
+
+[resource]
+script = ExtResource("1_youkp")
+metadata/_custom_type_script = "uid://djghkwnelihj4"
