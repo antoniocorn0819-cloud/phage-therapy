@@ -10,6 +10,5 @@ func _ready() -> void:
 
 
 
-
-func _on_button_button_down() -> void:
+func _on_texture_button_button_down() -> void:
 	SceneTransition.change_scene("res://Scenes/Game Composition/Game_Container.tscn")

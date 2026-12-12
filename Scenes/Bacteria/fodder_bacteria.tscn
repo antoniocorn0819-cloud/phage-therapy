@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://lr5wblna7yn1"]
 
 [ext_resource type="Script" uid="uid://y6vbtjq1h7fd" path="res://Scripts/Bacteria/fodder_bacteria.gd" id="1_bx0tm"]
-[ext_resource type="Texture2D" uid="uid://ydbncxwkx5bl" path="res://Assets/Visual/Bacteria/bacteria_outline.png" id="2_1f4sh"]
+[ext_resource type="Texture2D" uid="uid://dv8quwumw38dt" path="res://Assets/Visual/Bacteria/bacteria_outline.png" id="2_1f4sh"]
 [ext_resource type="Script" uid="uid://dmj47nfw3bfud" path="res://Scripts/Bacteria/Components/bacteria_collision_component.gd" id="3_pmci5"]
 [ext_resource type="Script" uid="uid://0glfygsrmc72" path="res://Scripts/Bacteria/Components/bacteria_infectable_component.gd" id="4_n257q"]
 [ext_resource type="PackedScene" uid="uid://c8n7bpqc0vlpx" path="res://Scenes/Phage/defualt_phage.tscn" id="5_8chf8"]

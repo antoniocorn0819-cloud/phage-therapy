@@ -5,8 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://binwjwjrtxt1f" path="res://Assets/Visual/UI/Main_Menu/Title_Text.png" id="1_xhh6f"]
 [ext_resource type="Script" uid="uid://k20iq2ar2ovk" path="res://Scenes/title.gd" id="3_wbdvm"]
 [ext_resource type="Script" uid="uid://daywjkfo4v7s6" path="res://Scripts/Game Logic/game.gd" id="4_wwsa2"]
+[ext_resource type="Texture2D" uid="uid://bundgke7w6ayf" path="res://Assets/Visual/UI/play_button.png" id="5_6swd7"]
 [ext_resource type="Script" uid="uid://dglxspgy53xtw" path="res://Scripts/Game Logic/bacteria_container.gd" id="5_jsrd8"]
 [ext_resource type="Resource" uid="uid://ciincweg471po" path="res://Resources/bacteria_profile_array.tres" id="5_wbdvm"]
+[ext_resource type="Texture2D" uid="uid://dv5pjathmtgi5" path="res://Assets/Visual/UI/play_button_hover.png" id="6_7qvly"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jsrd8"]
 normal = Vector2(0, 1)
@@ -67,9 +69,9 @@ RANDOM_ACCELERATION = 0.0
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=134247746]
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.65
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 0.65
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_1rerr")
@@ -84,9 +86,10 @@ theme_override_constants/margin_bottom = 5
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=955701102]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1401073143]
+[node name="TextureButton" type="TextureButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=674435224]
 layout_mode = 2
-text = "Play"
+texture_normal = ExtResource("5_6swd7")
+texture_hover = ExtResource("6_7qvly")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=1091797970]
 layer = -3
@@ -141,4 +144,4 @@ offset_right = 640.0
 offset_bottom = 320.0
 color = Color(0.015686275, 0.02745098, 0.03137255, 0.69803923)
 
-[connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/Button" to="." method="_on_button_button_down"]
+[connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/TextureButton" to="." method="_on_texture_button_button_down"]
