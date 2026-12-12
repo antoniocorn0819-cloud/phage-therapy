@@ -3,6 +3,21 @@
 [ext_resource type="Theme" uid="uid://t5mc33p2rxgt" path="res://Resources/project_theme.tres" id="1_1rerr"]
 [ext_resource type="Script" uid="uid://pkk8qoqtfu5x" path="res://Scripts/Game Logic/menu_script.gd" id="1_cayip"]
 [ext_resource type="Texture2D" uid="uid://binwjwjrtxt1f" path="res://Assets/Visual/UI/Main_Menu/Title_Text.png" id="1_xhh6f"]
+[ext_resource type="Script" uid="uid://k20iq2ar2ovk" path="res://Scenes/title.gd" id="3_wbdvm"]
+[ext_resource type="Script" uid="uid://daywjkfo4v7s6" path="res://Scripts/Game Logic/game.gd" id="4_wwsa2"]
+[ext_resource type="Script" uid="uid://dglxspgy53xtw" path="res://Scripts/Game Logic/bacteria_container.gd" id="5_jsrd8"]
+[ext_resource type="Resource" uid="uid://ciincweg471po" path="res://Resources/bacteria_profile_array.tres" id="5_wbdvm"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jsrd8"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wbdvm"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_q3rjx"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6swd7"]
+normal = Vector2(-1, 0)
 
 [node name="Menu" type="CanvasLayer" unique_id=1635830311]
 script = ExtResource("1_cayip")
@@ -13,15 +28,41 @@ anchors_preset = 0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=110431942]
+[node name="Title4" type="TextureRect" parent="." unique_id=1647301892]
+modulate = Color(0.03137255, 0, 0.38431373, 0.5686275)
 offset_right = 640.0
 offset_bottom = 320.0
-color = Color(0, 0.023529412, 0.03529412, 1)
+texture = ExtResource("1_xhh6f")
+script = ExtResource("3_wbdvm")
+RANDOM_ACCELERATION = 135.0
+INWARD_ACCELERATION = 50.0
+DRAG = 0.9
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=676309951]
+[node name="Title3" type="TextureRect" parent="." unique_id=1747117950]
+modulate = Color(0.14509805, 0.03137255, 1, 0.6)
+offset_left = -3.0
+offset_right = 637.0
+offset_bottom = 320.0
+texture = ExtResource("1_xhh6f")
+script = ExtResource("3_wbdvm")
+RANDOM_ACCELERATION = 120.0
+INWARD_ACCELERATION = 50.0
+
+[node name="Title2" type="TextureRect" parent="." unique_id=129381569]
+modulate = Color(0.5663222, 0.6834349, 1, 0.8862745)
+offset_left = 3.0
+offset_right = 643.0
+offset_bottom = 320.0
+texture = ExtResource("1_xhh6f")
+script = ExtResource("3_wbdvm")
+INWARD_ACCELERATION = 50.0
+
+[node name="Title" type="TextureRect" parent="." unique_id=676309951]
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_xhh6f")
+script = ExtResource("3_wbdvm")
+RANDOM_ACCELERATION = 0.0
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=134247746]
 anchors_preset = -1
@@ -46,5 +87,58 @@ layout_mode = 2
 [node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1401073143]
 layout_mode = 2
 text = "Play"
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1091797970]
+layer = -3
+
+[node name="Boundaries" type="Node2D" parent="Background" unique_id=1752907087]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Background/Boundaries" unique_id=1134091063]
+position = Vector2(640, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Boundaries/StaticBody2D" unique_id=77869405]
+shape = SubResource("WorldBoundaryShape2D_jsrd8")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Background/Boundaries" unique_id=546632188]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Boundaries/StaticBody2D2" unique_id=899964394]
+position = Vector2(0, 320)
+shape = SubResource("WorldBoundaryShape2D_wbdvm")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Background/Boundaries" unique_id=186238114]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Boundaries/StaticBody2D3" unique_id=868513371]
+position = Vector2(0, 320)
+shape = SubResource("WorldBoundaryShape2D_q3rjx")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Background/Boundaries" unique_id=841528]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Boundaries/StaticBody2D4" unique_id=1046245786]
+position = Vector2(640, 0)
+shape = SubResource("WorldBoundaryShape2D_6swd7")
+
+[node name="Back_Color" type="ColorRect" parent="Background" unique_id=110431942]
+offset_right = 640.0
+offset_bottom = 320.0
+color = Color(0, 0.023529412, 0.03529412, 1)
+
+[node name="GameManager" type="Node2D" parent="Background" unique_id=265939636 node_paths=PackedStringArray("bacteria_manager")]
+modulate = Color(0.5623567, 0.6531034, 0.88193333, 1)
+script = ExtResource("4_wwsa2")
+bacteria_manager = NodePath("BacteriaManager")
+bacteria_profile_array_resource = ExtResource("5_wbdvm")
+moving_percentage = 0.0
+inital_infectable_spawn_cap = 30
+initial_hazard_spawn_cap = 30
+metadata/_custom_type_script = "uid://daywjkfo4v7s6"
+
+[node name="BacteriaManager" type="Node2D" parent="Background/GameManager" unique_id=426007665]
+script = ExtResource("5_jsrd8")
+metadata/_custom_type_script = "uid://dglxspgy53xtw"
+
+[node name="Foreground" type="ColorRect" parent="Background" unique_id=1583868956]
+offset_right = 640.0
+offset_bottom = 320.0
+color = Color(0.015686275, 0.02745098, 0.03137255, 0.69803923)
 
 [connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/Button" to="." method="_on_button_button_down"]

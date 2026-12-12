@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MusicDictionaryResource" format=3 uid="uid://cdrfuy2jr7nf6"]
+
+[ext_resource type="Script" uid="uid://d2ewtlyymo5ta" path="res://Scripts/Game Logic/Resource Scripts/music_dictionary.gd" id="1_qbbof"]
+[ext_resource type="AudioStream" uid="uid://dfqsgq1q7nlkf" path="res://Assets/Music/Phage Therapy Menu Music.mp3" id="2_5g55w"]
+
+[resource]
+script = ExtResource("1_qbbof")
+song_list = Dictionary[String, AudioStream]({
+"menu": ExtResource("2_5g55w")
+})
+metadata/_custom_type_script = "uid://d2ewtlyymo5ta"

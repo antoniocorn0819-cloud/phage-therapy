@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bs15mfy1si4r1"]
+
+[ext_resource type="Script" uid="uid://dgu4whq4uimu7" path="res://Scripts/Game Logic/Globals/music_player.gd" id="1_f4icl"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" unique_id=44952387]
+autoplay = true
+script = ExtResource("1_f4icl")

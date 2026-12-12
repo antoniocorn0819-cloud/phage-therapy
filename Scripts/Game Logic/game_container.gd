@@ -79,12 +79,20 @@ func initiate_game_over() -> void:
 	game_over_animation_player.play("game_over")
 	
 	d.save()
-	
+
+
+
 
 
 
 func _on_again_button_button_down() -> void:
 	restart_scene()
 
+
 func restart_scene() -> void:
 	SceneTransition.change_scene("res://Scenes/Game Composition/Game_Container.tscn")
+
+
+func _on_menu_button_button_down() -> void:
+	# menu scene transition
+	SceneTransition.change_scene("res://Scenes/menu.tscn")

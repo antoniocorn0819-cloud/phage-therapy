@@ -6,6 +6,14 @@ class_name GameManager extends Node2D
 
 @export var bacteria_profile_array_resource: BacteriaProfileArrayResource
 
+
+@export var moving_percentage: float = 0.3
+
+@export var inital_infectable_spawn_cap: int = 15
+@export var initial_hazard_spawn_cap: int = 13
+
+
+
 var round_points: int = 0
 var temp_timer: float = 0
 
@@ -20,6 +28,9 @@ func _ready() -> void:
 	
 	infectable_wave = generate_new_infectable_wave()
 	hazard_wave = generate_new_hazard_wave()
+	
+	bacteria_manager.infectable_spawn_cap = inital_infectable_spawn_cap
+	bacteria_manager.hazard_spawn_cap = initial_hazard_spawn_cap
 	
 
 
@@ -47,7 +58,7 @@ func generate_new_infectable_wave() -> NewWaveResource:
 	var wave: NewWaveResource = NewWaveResource.new()
 	wave.profile = bacteria_profile_array_resource.dictionary.get(c.BacteriaTypes.fodder)
 	wave.spawn_count = 5
-	wave.moving_percentage = 0.3
+	wave.moving_percentage = moving_percentage
 	wave.spawn_cap_value = wave.spawn_count * wave.profile.infectable_spawn_cap_value
 	
 	return wave
@@ -57,11 +68,12 @@ func generate_new_hazard_wave() -> NewWaveResource:
 	var wave: NewWaveResource = NewWaveResource.new()
 	wave.profile = bacteria_profile_array_resource.dictionary.get(c.BacteriaTypes.deadly)
 	wave.spawn_count = 5
-	wave.moving_percentage = 0.3
+	wave.moving_percentage = moving_percentage
 	wave.spawn_cap_value = wave.spawn_count * wave.profile.infectable_spawn_cap_value
 	
 	return wave
 
 
 func update_score():
-	score_label.text = str(round_points)
+	if score_label != null:
+		score_label.text = str(round_points)

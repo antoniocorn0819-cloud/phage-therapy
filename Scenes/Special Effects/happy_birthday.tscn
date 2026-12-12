@@ -3,9 +3,36 @@
 [ext_resource type="Texture2D" uid="uid://cajcqxg4vihb6" path="res://Assets/Visual/UI/Main_Menu/happy_birthday.png" id="1_365vh"]
 [ext_resource type="Script" uid="uid://gvgc1w1b16cy" path="res://Scenes/Special Effects/happy_birthday.gd" id="1_nukr2"]
 
+[sub_resource type="Animation" id="Animation_i8wsx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Happy Birthday:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Happy Birthday:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(11, 3)]
+}
+
 [sub_resource type="Animation" id="Animation_nukr2"]
 resource_name = "startup"
-length = 0.8
+length = 2.4000000000000004
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -13,16 +40,41 @@ tracks/0/path = NodePath(".")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.8),
+"times": PackedFloat32Array(2.3),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
 "method": &"transition"
 }]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Happy Birthday:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Happy Birthday:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.73333335, 1.5, 2.1333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(11, 3), Vector2(7.775, -3.275), Vector2(12.4, 7.025), Vector2(12.145, 5.83)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_i8wsx"]
 _data = {
+&"RESET": SubResource("Animation_i8wsx"),
 &"startup": SubResource("Animation_nukr2")
 }
 
@@ -35,11 +87,20 @@ offset_bottom = 320.0
 mouse_filter = 2
 color = Color(2.782559e-08, 0.020064503, 0.013376347, 1)
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=910890259]
+[node name="Happy Birthday" type="TextureRect" parent="." unique_id=910890259]
 offset_left = 11.0
 offset_top = 3.0
 offset_right = 651.0
 offset_bottom = 323.0
+rotation = -0.017453292
+texture = ExtResource("1_365vh")
+
+[node name="TextureRect" type="TextureRect" parent="Happy Birthday" unique_id=22312091]
+modulate = Color(1, 1, 1, 0.1882353)
+layout_mode = 0
+offset_left = 4.0
+offset_right = 644.0
+offset_bottom = 320.0
 texture = ExtResource("1_365vh")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=685698060]
