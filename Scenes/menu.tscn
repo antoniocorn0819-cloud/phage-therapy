@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://bc0nddpdww82g"]
 
-[node name="Menu" type="Node2D" unique_id=1683427232]
+[ext_resource type="Theme" uid="uid://t5mc33p2rxgt" path="res://Resources/project_theme.tres" id="1_1rerr"]
+[ext_resource type="Script" uid="uid://pkk8qoqtfu5x" path="res://Scripts/Game Logic/menu_script.gd" id="1_cayip"]
+[ext_resource type="Texture2D" uid="uid://binwjwjrtxt1f" path="res://Assets/Visual/UI/Main_Menu/Title_Text.png" id="1_xhh6f"]
+
+[node name="Menu" type="CanvasLayer" unique_id=1635830311]
+script = ExtResource("1_cayip")
 
 [node name="Control" type="Control" parent="." unique_id=1923476641]
 layout_mode = 3
@@ -8,11 +13,38 @@ anchors_preset = 0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=955701102]
-layout_mode = 0
+[node name="ColorRect" type="ColorRect" parent="." unique_id=110431942]
+offset_right = 640.0
+offset_bottom = 320.0
+color = Color(0, 0.023529412, 0.03529412, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=676309951]
 offset_right = 40.0
 offset_bottom = 40.0
+texture = ExtResource("1_xhh6f")
 
-[node name="Button" type="Button" parent="Control/VBoxContainer" unique_id=1401073143]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=134247746]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1rerr")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=893505711]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=955701102]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1401073143]
 layout_mode = 2
 text = "Play"
+
+[connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/Button" to="." method="_on_button_button_down"]
