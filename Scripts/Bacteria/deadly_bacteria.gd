@@ -2,6 +2,7 @@ extends Bacteria
 
 
 @export var ring_sprite: Sprite2D
+@export var arrow_sprite: Sprite2D
 
 @export var kill_area: Area2D
 
@@ -11,7 +12,12 @@ func post_ready() -> void:
 	# setting colors
 
 func set_colors() -> void:
-	ring_sprite.self_modulate = _generate_color()
+	color = _generate_color()
+	ring_sprite.self_modulate = color
+	
+	if is_moving_bacteria:
+		arrow_sprite.self_modulate = color
+		arrow_sprite.rotation = desired_velocity.angle()
 
 
 func post_process(delta: float) -> void:

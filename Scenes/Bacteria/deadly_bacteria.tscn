@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ccbpkmsxw17w4" path="res://Scripts/Bacteria/deadly_bacteria.gd" id="1_13pu5"]
 [ext_resource type="Texture2D" uid="uid://dv8quwumw38dt" path="res://Assets/Visual/Bacteria/bacteria_outline.png" id="2_cshga"]
 [ext_resource type="Script" uid="uid://dmj47nfw3bfud" path="res://Scripts/Bacteria/Components/bacteria_collision_component.gd" id="3_cshga"]
+[ext_resource type="Texture2D" uid="uid://bov002ylxsmvl" path="res://Assets/Visual/Bacteria/bacteria_arrow.png" id="3_p2y2r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 24.0
@@ -12,14 +13,16 @@ radius = 24.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
 radius = 21.213203
 
-[node name="Deadly Bacteria" type="RigidBody2D" unique_id=1826761715 node_paths=PackedStringArray("ring_sprite", "kill_area")]
+[node name="Deadly Bacteria" type="RigidBody2D" unique_id=1826761715 node_paths=PackedStringArray("ring_sprite", "arrow_sprite", "kill_area")]
 collision_layer = 0
 gravity_scale = 0.0
+lock_rotation = true
 contact_monitor = true
 max_contacts_reported = 10
 linear_damp = 0.5
 script = ExtResource("1_13pu5")
 ring_sprite = NodePath("Ring Sprite")
+arrow_sprite = NodePath("Ring Sprite/Arrow Sprite")
 kill_area = NodePath("kill Area")
 color_1 = Color(0.8627451, 0, 0, 1)
 color_2 = Color(0.9600523, 0.25647753, 0.1882653, 1)
@@ -34,6 +37,10 @@ shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="Ring Sprite" type="Sprite2D" parent="." unique_id=2075320523]
 texture = ExtResource("2_cshga")
+
+[node name="Arrow Sprite" type="Sprite2D" parent="Ring Sprite" unique_id=2128027733]
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3_p2y2r")
 
 [node name="BacteriaCollisionComponent" type="Area2D" parent="." unique_id=1684532985 node_paths=PackedStringArray("collison_shape", "rigidbody")]
 collision_layer = 2

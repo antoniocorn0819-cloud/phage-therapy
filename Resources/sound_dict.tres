@@ -5,6 +5,13 @@
 [ext_resource type="AudioStream" uid="uid://cw5cb4h84h2al" path="res://Assets/Audio/Phage/Shooting/shoot-1.mp3" id="3_w3yh6"]
 [ext_resource type="AudioStream" uid="uid://b310o3aggv6ea" path="res://Assets/Audio/Phage/Shooting/shoot-2.mp3" id="4_7tl5l"]
 [ext_resource type="AudioStream" uid="uid://b4sotvjecceld" path="res://Assets/Audio/Phage/Shooting/shoot-3.mp3" id="5_oui4n"]
+[ext_resource type="AudioStream" uid="uid://bri5dujae714f" path="res://Assets/Audio/Phage/Clank/clank-1.mp3" id="6_t6daq"]
+[ext_resource type="AudioStream" uid="uid://da0twiieaj2ri" path="res://Assets/Audio/Phage/Clank/clank-2.mp3" id="7_8yxgr"]
+[ext_resource type="AudioStream" uid="uid://c22s78awliiil" path="res://Assets/Audio/Phage/Clank/clank-3.mp3" id="8_jghm0"]
+[ext_resource type="AudioStream" uid="uid://iu6upxg6c011" path="res://Assets/Audio/Phage/Attatch/attach-1.mp3" id="9_xrcu2"]
+[ext_resource type="AudioStream" uid="uid://c46pbu2psxltb" path="res://Assets/Audio/Phage/Attatch/attach-2.mp3" id="10_sdd81"]
+[ext_resource type="AudioStream" uid="uid://crmcdkvc4ruvf" path="res://Assets/Audio/Phage/Attatch/attach-3.mp3" id="11_xjobn"]
+[ext_resource type="AudioStream" uid="uid://dtba50hpmyioe" path="res://Assets/Audio/Phage/Explosion/Explosion-1.mp3" id="12_sdd81"]
 
 [sub_resource type="Resource" id="Resource_i6g32"]
 script = ExtResource("2_da44f")
@@ -13,9 +20,33 @@ pitch_range = Vector2(1.3, 1.4)
 volume_multiplier = 0.7
 metadata/_custom_type_script = "uid://ggqt68f2cfwk"
 
+[sub_resource type="Resource" id="Resource_iovue"]
+script = ExtResource("2_da44f")
+sound_list = Array[AudioStream]([ExtResource("6_t6daq"), ExtResource("7_8yxgr"), ExtResource("8_jghm0")])
+pitch_range = Vector2(0.9, 1.1)
+volume_multiplier = 0.12
+metadata/_custom_type_script = "uid://ggqt68f2cfwk"
+
+[sub_resource type="Resource" id="Resource_5e8w3"]
+script = ExtResource("2_da44f")
+sound_list = Array[AudioStream]([ExtResource("9_xrcu2"), ExtResource("10_sdd81"), ExtResource("11_xjobn")])
+pitch_range = Vector2(1.4, 1.55)
+volume_multiplier = 0.6
+metadata/_custom_type_script = "uid://ggqt68f2cfwk"
+
+[sub_resource type="Resource" id="Resource_42ax0"]
+script = ExtResource("2_da44f")
+sound_list = Array[AudioStream]([ExtResource("12_sdd81")])
+pitch_range = Vector2(1.1, 1.2)
+volume_multiplier = 0.45
+metadata/_custom_type_script = "uid://ggqt68f2cfwk"
+
 [resource]
 script = ExtResource("1_iue3g")
 sound_dictionary = Dictionary[String, ExtResource("2_da44f")]({
+"attach": SubResource("Resource_5e8w3"),
+"clank": SubResource("Resource_iovue"),
+"explode": SubResource("Resource_42ax0"),
 "shoot": SubResource("Resource_i6g32")
 })
 metadata/_custom_type_script = "uid://caw5xrc184dyw"

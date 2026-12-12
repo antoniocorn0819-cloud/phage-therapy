@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://y6vbtjq1h7fd" path="res://Scripts/Bacteria/fodder_bacteria.gd" id="1_bx0tm"]
 [ext_resource type="Texture2D" uid="uid://dv8quwumw38dt" path="res://Assets/Visual/Bacteria/bacteria_outline.png" id="2_1f4sh"]
+[ext_resource type="Texture2D" uid="uid://bov002ylxsmvl" path="res://Assets/Visual/Bacteria/bacteria_arrow.png" id="3_h4qrd"]
 [ext_resource type="Script" uid="uid://dmj47nfw3bfud" path="res://Scripts/Bacteria/Components/bacteria_collision_component.gd" id="3_pmci5"]
 [ext_resource type="Script" uid="uid://0glfygsrmc72" path="res://Scripts/Bacteria/Components/bacteria_infectable_component.gd" id="4_n257q"]
 [ext_resource type="PackedScene" uid="uid://c8n7bpqc0vlpx" path="res://Scenes/Phage/defualt_phage.tscn" id="5_8chf8"]
@@ -57,7 +58,7 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="FodderBacteria" type="RigidBody2D" unique_id=1087526798 node_paths=PackedStringArray("infectable_component", "bacteria", "ring_sprite", "inner_phage_sprite")]
+[node name="FodderBacteria" type="RigidBody2D" unique_id=1087526798 node_paths=PackedStringArray("infectable_component", "bacteria", "ring_sprite", "arrow_sprite", "inner_phage_sprite")]
 collision_layer = 0
 gravity_scale = 0.0
 lock_rotation = true
@@ -68,6 +69,7 @@ script = ExtResource("1_bx0tm")
 infectable_component = NodePath("BacteriaInfectableComponent")
 bacteria = NodePath(".")
 ring_sprite = NodePath("Ring Sprite")
+arrow_sprite = NodePath("Ring Sprite/Arrow Sprite")
 inner_phage_sprite = NodePath("Inner Phage")
 color_1 = Color(0.30588236, 0.5176471, 0.34509805, 1)
 color_2 = Color(0.5058824, 0.6784314, 0.34509805, 1)
@@ -82,6 +84,10 @@ shape = SubResource("CircleShape2D_g4v7s")
 [node name="Ring Sprite" type="Sprite2D" parent="." unique_id=342122554]
 self_modulate = Color(0.4745098, 0.6784314, 0.34509805, 1)
 texture = ExtResource("2_1f4sh")
+
+[node name="Arrow Sprite" type="Sprite2D" parent="Ring Sprite" unique_id=1273261062]
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3_h4qrd")
 
 [node name="Components" type="Node" parent="." unique_id=848099460]
 

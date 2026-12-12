@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://d20nmgpjy5fuo"]
+
+[ext_resource type="Script" uid="uid://cw4blqt5ddglh" path="res://Scripts/Effects/phage_explosion_animation.gd" id="1_pmi7e"]
+[ext_resource type="Texture2D" uid="uid://chrfkfjyrm8jf" path="res://Assets/Visual/Phage/Phage_explosion_animation.png" id="1_wcytw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcytw"]
+atlas = ExtResource("1_wcytw")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hy46a"]
+atlas = ExtResource("1_wcytw")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56c2n"]
+atlas = ExtResource("1_wcytw")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5w65"]
+atlas = ExtResource("1_wcytw")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjgx3"]
+atlas = ExtResource("1_wcytw")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sb81e"]
+atlas = ExtResource("1_wcytw")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wcytw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcytw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hy46a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56c2n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5w65")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjgx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sb81e")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 25.0
+}]
+
+[node name="Phage_explosion_animation" type="AnimatedSprite2D" unique_id=1547291547]
+sprite_frames = SubResource("SpriteFrames_wcytw")
+autoplay = "default"
+frame = 5
+frame_progress = 1.0
+script = ExtResource("1_pmi7e")

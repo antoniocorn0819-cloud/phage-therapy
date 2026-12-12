@@ -9,6 +9,7 @@ const LAUNCH_VELOCITY = 300
 @export var death_particles: PackedScene # Needs to be GPU particles
 
 @export var ring_sprite: Sprite2D
+@export var arrow_sprite: Sprite2D
 
 @export var inner_phage_sprite: AnimatedSprite2D
 
@@ -28,6 +29,10 @@ func post_ready() -> void:
 func set_colors():
 	color = _generate_color()
 	ring_sprite.self_modulate = color
+	
+	if is_moving_bacteria:
+		arrow_sprite.self_modulate = color
+		arrow_sprite.rotation = desired_velocity.angle()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -52,6 +57,7 @@ func launch_phage():
 	b.phage_count_changed.emit(1)
 	
 	s.play_sound("shoot")
+	s.play_sound("clank")
 	
 	# killing stage
 	handle_points()
