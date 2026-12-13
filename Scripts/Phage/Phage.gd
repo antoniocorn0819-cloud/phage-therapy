@@ -18,10 +18,9 @@ func _process(delta: float) -> void:
 
 func handle_infection():
 	# No change
-	match current_state:
-		States.alive:
-			current_state = States.dead
-			queue_free()
+	current_state = States.dead
+	queue_free()
+
 
 func handle_death():
 	match current_state:
