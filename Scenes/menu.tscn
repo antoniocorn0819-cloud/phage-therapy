@@ -7,8 +7,11 @@
 [ext_resource type="Script" uid="uid://daywjkfo4v7s6" path="res://Scripts/Game Logic/game.gd" id="4_wwsa2"]
 [ext_resource type="Texture2D" uid="uid://bundgke7w6ayf" path="res://Assets/Visual/UI/play_button.png" id="5_6swd7"]
 [ext_resource type="Script" uid="uid://dglxspgy53xtw" path="res://Scripts/Game Logic/bacteria_container.gd" id="5_jsrd8"]
-[ext_resource type="Resource" uid="uid://ciincweg471po" path="res://Resources/bacteria_profile_array.tres" id="5_wbdvm"]
 [ext_resource type="Texture2D" uid="uid://dv5pjathmtgi5" path="res://Assets/Visual/UI/play_button_hover.png" id="6_7qvly"]
+[ext_resource type="Texture2D" uid="uid://cf8jcw01exrh4" path="res://Assets/Visual/UI/close.png" id="7_6swd7"]
+[ext_resource type="Texture2D" uid="uid://djwijewi5sj75" path="res://Assets/Visual/UI/options_button.png" id="7_g8i7c"]
+[ext_resource type="Texture2D" uid="uid://brpwweyxe67s7" path="res://Assets/Visual/UI/options_button_hover.png" id="8_23t3j"]
+[ext_resource type="Texture2D" uid="uid://ce13fx6y845fh" path="res://Assets/Visual/UI/close_hover.png" id="10_8ph6h"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jsrd8"]
 normal = Vector2(0, 1)
@@ -21,8 +24,12 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6swd7"]
 normal = Vector2(-1, 0)
 
-[node name="Menu" type="CanvasLayer" unique_id=1635830311]
+[node name="Menu" type="CanvasLayer" unique_id=1635830311 node_paths=PackedStringArray("sfx_slider", "music_slider", "main_menu", "options_menu")]
 script = ExtResource("1_cayip")
+sfx_slider = NodePath("Options/MarginContainer/VBoxContainer/HBoxContainer/SFX Slider")
+music_slider = NodePath("Options/MarginContainer/VBoxContainer/HBoxContainer2/Music Slider")
+main_menu = NodePath("Main_Menu")
+options_menu = NodePath("Options")
 
 [node name="Control" type="Control" parent="." unique_id=1923476641]
 layout_mode = 3
@@ -66,7 +73,7 @@ texture = ExtResource("1_xhh6f")
 script = ExtResource("3_wbdvm")
 RANDOM_ACCELERATION = 0.0
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=134247746]
+[node name="Main_Menu" type="PanelContainer" parent="." unique_id=134247746]
 anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.65
@@ -76,20 +83,91 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_1rerr")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=893505711]
+[node name="MarginContainer" type="MarginContainer" parent="Main_Menu" unique_id=893505711]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=955701102]
+[node name="VBoxContainer" type="VBoxContainer" parent="Main_Menu/MarginContainer" unique_id=955701102]
 layout_mode = 2
 
-[node name="TextureButton" type="TextureButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=674435224]
+[node name="TextureButton" type="TextureButton" parent="Main_Menu/MarginContainer/VBoxContainer" unique_id=674435224]
 layout_mode = 2
 texture_normal = ExtResource("5_6swd7")
 texture_hover = ExtResource("6_7qvly")
+
+[node name="OptionsButton" type="TextureButton" parent="Main_Menu/MarginContainer/VBoxContainer" unique_id=1082589580]
+layout_mode = 2
+texture_normal = ExtResource("7_g8i7c")
+texture_hover = ExtResource("8_23t3j")
+
+[node name="Options" type="PanelContainer" parent="." unique_id=1186418209]
+visible = false
+anchors_preset = -1
+anchor_left = 0.39
+anchor_top = 0.45
+anchor_right = 0.61
+anchor_bottom = 0.65
+theme = ExtResource("1_1rerr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Options" unique_id=725863839]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Options/MarginContainer" unique_id=1968079171]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Options/MarginContainer/VBoxContainer" unique_id=1656006317]
+layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="Options/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=973427462]
+layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-46.06, 0)
+text = "Options"
+
+[node name="Close Options" type="TextureButton" parent="Options/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1577152736]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture_normal = ExtResource("7_6swd7")
+texture_hover = ExtResource("10_8ph6h")
+
+[node name="HSeparator" type="HSeparator" parent="Options/MarginContainer/VBoxContainer" unique_id=1163629653]
+layout_mode = 2
+
+[node name="HBoxContainer" type="VBoxContainer" parent="Options/MarginContainer/VBoxContainer" unique_id=1121677874]
+layout_mode = 2
+
+[node name="SFX label" type="Label" parent="Options/MarginContainer/VBoxContainer/HBoxContainer" unique_id=388508867]
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="SFX Slider" type="HSlider" parent="Options/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1630204370]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 2.0
+step = 0.1
+
+[node name="HBoxContainer2" type="VBoxContainer" parent="Options/MarginContainer/VBoxContainer" unique_id=152351995]
+layout_mode = 2
+
+[node name="Music label" type="Label" parent="Options/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1468108021]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="Music Slider" type="HSlider" parent="Options/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=590816420]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=1091797970]
 layer = -3
@@ -129,7 +207,6 @@ color = Color(0, 0.023529412, 0.03529412, 1)
 modulate = Color(0.5623567, 0.6531034, 0.88193333, 1)
 script = ExtResource("4_wwsa2")
 bacteria_manager = NodePath("BacteriaManager")
-bacteria_profile_array_resource = ExtResource("5_wbdvm")
 moving_percentage = 0.0
 inital_infectable_spawn_cap = 30
 initial_hazard_spawn_cap = 30
@@ -144,4 +221,8 @@ offset_right = 640.0
 offset_bottom = 320.0
 color = Color(0.015686275, 0.02745098, 0.03137255, 0.69803923)
 
-[connection signal="button_down" from="PanelContainer/MarginContainer/VBoxContainer/TextureButton" to="." method="_on_texture_button_button_down"]
+[connection signal="button_down" from="Main_Menu/MarginContainer/VBoxContainer/TextureButton" to="." method="_on_texture_button_button_down"]
+[connection signal="button_down" from="Main_Menu/MarginContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_button_down"]
+[connection signal="button_down" from="Options/MarginContainer/VBoxContainer/HBoxContainer3/Close Options" to="." method="_on_close_options_button_down"]
+[connection signal="drag_ended" from="Options/MarginContainer/VBoxContainer/HBoxContainer/SFX Slider" to="." method="_on_sfx_slider_drag_ended"]
+[connection signal="drag_ended" from="Options/MarginContainer/VBoxContainer/HBoxContainer2/Music Slider" to="." method="_on_music_slider_drag_ended"]

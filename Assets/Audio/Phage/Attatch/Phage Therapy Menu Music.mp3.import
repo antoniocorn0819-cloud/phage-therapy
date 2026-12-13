@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://sev5eu2ubobh"
+path="res://.godot/imported/Phage Therapy Menu Music.mp3-8403c28116cf77fd6ac504c9008ceb9d.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/Phage/Attatch/Phage Therapy Menu Music.mp3"
+dest_files=["res://.godot/imported/Phage Therapy Menu Music.mp3-8403c28116cf77fd6ac504c9008ceb9d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

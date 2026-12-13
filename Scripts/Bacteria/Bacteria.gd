@@ -18,6 +18,8 @@ class_name Bacteria extends RigidBody2D
 
 @export var WALL_TIME_SCALE: float = 50
 
+@export var ring_sprite: AnimatedSprite2D
+
 enum States {
 	spawning,
 	uninfected,
@@ -77,6 +79,7 @@ func _physics_process(delta: float) -> void:
 			if fade_timer-timer <= END_FADE_IN_TIME:
 				modulate.a = (fade_timer-timer)/END_FADE_IN_TIME
 			if fade_timer-timer > READY_TIME:
+				ring_sprite.play("initiate")
 				current_state = States.uninfected
 		
 		States.uninfected:
@@ -97,6 +100,7 @@ func _physics_process(delta: float) -> void:
 			
 			if timer <= DORMANT_TIME:
 				current_state = States.dormant
+				ring_sprite.play("fade")
 			
 		States.infected:
 			modulate.a = 1

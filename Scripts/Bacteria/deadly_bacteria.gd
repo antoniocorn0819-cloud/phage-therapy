@@ -1,7 +1,6 @@
 extends Bacteria
 
 
-@export var ring_sprite: Sprite2D
 @export var arrow_sprite: Sprite2D
 
 @export var kill_area: Area2D

@@ -17,6 +17,8 @@ func play_sound(key: String, volume_multiplier: float = 1, pitch_multiplier: flo
 	
 	player.pitch_scale = randf_range(sound_profile.pitch_range.x, sound_profile.pitch_range.y) * pitch_multiplier
 	
+	player.bus = "Sound"
+	
 	player.finished.connect(player.queue_free)
 	get_tree().root.add_child(player)
 	player.play()

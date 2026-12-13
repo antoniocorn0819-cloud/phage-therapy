@@ -1,12 +1,12 @@
 class_name AttachedPhage extends AnimatedSprite2D
 
-@export var attached_phage_explosion_particles: PackedScene
+var attached_phage_explosion_particles: PackedScene = c.scenes.get("phage_explosion_particles")
 
 func explode(direction: Vector2) -> void:
-	var particles: GPUParticles2D = attached_phage_explosion_particles.instantiate()
+	var particles: CPUParticles2D = attached_phage_explosion_particles.instantiate()
 	particles.emitting = true
 	particles.finished.connect(particles.queue_free)
-	particles.process_material.direction = Vector3(-direction.x, -direction.y, 0)
+	particles.direction = -1 * direction
 
 	
 	get_tree().root.add_child(particles)

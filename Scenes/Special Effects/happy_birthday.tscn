@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vni6rwa2r3bb"]
 
 [ext_resource type="Texture2D" uid="uid://cajcqxg4vihb6" path="res://Assets/Visual/UI/Main_Menu/happy_birthday.png" id="1_365vh"]
-[ext_resource type="Script" uid="uid://gvgc1w1b16cy" path="res://Scenes/Special Effects/happy_birthday.gd" id="1_nukr2"]
+[ext_resource type="Script" uid="uid://gvgc1w1b16cy" path="res://Scripts/Effects/happy_birthday.gd" id="1_nukr2"]
 
 [sub_resource type="Animation" id="Animation_i8wsx"]
 length = 0.001

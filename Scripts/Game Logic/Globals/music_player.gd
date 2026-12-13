@@ -7,7 +7,8 @@ signal start_play
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	stream = dictionary.song_list.get("menu")
+	play()
 
 func switch_song(id: String):
 	animation.play("change_track")

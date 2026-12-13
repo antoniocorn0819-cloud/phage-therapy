@@ -4,7 +4,7 @@ class_name GameManager extends Node2D
 
 @export var bacteria_manager: BacteriaManager
 
-@export var bacteria_profile_array_resource: BacteriaProfileArrayResource
+var bacteria_profile_array_resource: BacteriaProfileArrayResource = preload("res://Resources/bacteria_profile_array.tres")
 
 
 @export var moving_percentage: float = 0.3

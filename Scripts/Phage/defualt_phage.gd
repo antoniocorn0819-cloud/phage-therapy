@@ -4,8 +4,8 @@ extends Phage
 var momentum_transfer_percentage: float = 0.15
 
 @export var phage_attack_component: PhageAttackComponent
-@export var attached_phage_scene: PackedScene
-@export var phage_explosion_scene: PackedScene
+var attached_phage_scene: PackedScene = preload("res://Scenes/Special Effects/attached_phage.tscn")
+var phage_explosion_scene: PackedScene = c.scenes.get("phage_explosion_animation")
 
 @export var hitbox: Area2D
 # Called when the node enters the scene tree for the first time.
@@ -52,13 +52,13 @@ func on_touch_area(area: Node):
 	explode(linear_velocity.normalized())
 	handle_death()
 
-@export var phage_explosion_particles: PackedScene
+var phage_explosion_particles: PackedScene = c.scenes.get("phage_explosion_particles")
 
 func explode(direction: Vector2) -> void:
-	var particles: GPUParticles2D = phage_explosion_particles.instantiate()
+	var particles: CPUParticles2D = phage_explosion_particles.instantiate()
 	particles.emitting = true
 	particles.finished.connect(particles.queue_free)
-	particles.process_material.direction = Vector3(-direction.x, -direction.y, 0)
+	particles.direction = -1 * direction
 	
 	var explosion_animation: AnimatedSprite2D = phage_explosion_scene.instantiate()
 	explosion_animation.global_position = global_position

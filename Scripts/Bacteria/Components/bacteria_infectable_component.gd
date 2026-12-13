@@ -1,10 +1,12 @@
 class_name BacteriaInfectableComponent extends Area2D
 
-@export var phage: PackedScene
+# change preload to constants global, use enums if need to expand
+
+var phage: PackedScene = c.scenes.get("default_phage")
 
 @export var bacteria: Bacteria
 
-@export var explosion_particles: PackedScene
+var explosion_particles: PackedScene = c.scenes.get("phage_explosion_particles")
 
 @export var BOOT_TIMER: float
 
@@ -75,11 +77,11 @@ func launch_phage_local() -> void:
 	launch_phage.emit()
 
 func explode(color: Color, direction:Vector2) -> void:
-	var particles: GPUParticles2D = explosion_particles.instantiate()
+	var particles: CPUParticles2D = explosion_particles.instantiate()
 	particles.modulate = color
 	particles.emitting = true
 	particles.finished.connect(particles.queue_free)
-	particles.process_material.direction = Vector3(-direction.x, -direction.y, 0)
+	particles.direction = -1 * direction
 
 	
 	get_tree().root.add_child(particles)

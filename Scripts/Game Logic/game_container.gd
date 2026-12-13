@@ -11,6 +11,10 @@ extends Node
 @export var high_score_label: Label
 @export var regular_score_label : Label
 
+@export var status_panel: TextureRect
+
+var high_score_texture: Texture2D = preload("res://Assets/Visual/UI/high score panel.png")
+
 const PERCENT_DISSAPOINTING: float = 0.1
 
 const PERCENT_OK: float = 0.7
@@ -71,6 +75,7 @@ func initiate_game_over() -> void:
 			scientist_sprite.play("great")
 		Ending.high_score:
 			scientist_sprite.play("high_score")
+			status_panel.texture = high_score_texture
 	
 	# Updating Labels
 	regular_score_label.text = str(game.round_points)
@@ -96,3 +101,4 @@ func restart_scene() -> void:
 func _on_menu_button_button_down() -> void:
 	# menu scene transition
 	SceneTransition.change_scene("res://Scenes/menu.tscn")
+	MusicPlayer.switch_song("menu")

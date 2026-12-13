@@ -2,31 +2,20 @@
 
 [ext_resource type="Texture2D" uid="uid://dwd12wb6aohhw" path="res://Assets/Visual/Particles/particle_medium.png" id="1_oydjh"]
 
-[sub_resource type="Gradient" id="Gradient_044bd"]
-offsets = PackedFloat32Array(0, 0.68161434, 1)
-colors = PackedColorArray(1, 1, 1, 1, 5.1947293, 5.1947293, 5.1947293, 1, 1, 1, 1, 0)
+[sub_resource type="Gradient" id="Gradient_oydjh"]
+offsets = PackedFloat32Array(0, 0.73964494, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_oydjh"]
-gradient = SubResource("Gradient_044bd")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_044bd"]
-particle_flag_disable_z = true
-emission_shape_scale = Vector3(20, 20, 0)
-emission_shape = 1
-emission_sphere_radius = 1.0
-spread = 29.49
-initial_velocity_min = 43.89
-initial_velocity_max = 103.439995
-gravity = Vector3(0, 0, 0)
-damping_min = 2.5080001
-damping_max = 2.5080001
-color_ramp = SubResource("GradientTexture1D_oydjh")
-
-[node name="BacterialExplosion" type="GPUParticles2D" unique_id=2143169401]
+[node name="BacterialExplosion" type="CPUParticles2D" unique_id=1971761623]
 emitting = false
 amount = 40
 texture = ExtResource("1_oydjh")
 lifetime = 1.5
 one_shot = true
 explosiveness = 1.0
-process_material = SubResource("ParticleProcessMaterial_044bd")
+emission_shape = 1
+emission_sphere_radius = 28.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 115.0
+color_ramp = SubResource("Gradient_oydjh")

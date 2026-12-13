@@ -6,9 +6,9 @@ const LAUNCH_VELOCITY = 300
 
 @export var bacteria: Bacteria
 
-@export var death_particles: PackedScene # Needs to be GPU particles
+var death_particles: PackedScene = c.scenes.get("bacterial_explosion_particles") # Needs to be CPU particles
 
-@export var ring_sprite: Sprite2D
+
 @export var arrow_sprite: Sprite2D
 
 @export var inner_phage_sprite: AnimatedSprite2D

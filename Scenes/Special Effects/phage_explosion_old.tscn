@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://01o3spqj5wqa"]
+
+[ext_resource type="Texture2D" uid="uid://dwd12wb6aohhw" path="res://Assets/Visual/Particles/particle_medium.png" id="1_x40fg"]
+[ext_resource type="Texture2D" uid="uid://cfo2nkbxco4b8" path="res://Resources/particle_fade_ramp.tres" id="2_whhgr"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_044bd"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(20, 20, 0)
+emission_shape = 1
+emission_sphere_radius = 0.2
+spread = 29.49
+initial_velocity_min = 43.89
+initial_velocity_max = 87.65
+gravity = Vector3(0, 0, 0)
+damping_min = 2.5080001
+damping_max = 2.5080001
+color_ramp = ExtResource("2_whhgr")
+
+[node name="PhageExplosion" type="GPUParticles2D" unique_id=2143169401]
+emitting = false
+amount = 7
+texture = ExtResource("1_x40fg")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_044bd")
