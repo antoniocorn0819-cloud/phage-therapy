@@ -32,6 +32,7 @@ var timer
 
 func _ready() -> void:
 	area_entered.connect(on_infectable_area_entered)
+	bacteria.state_changed.connect(on_bacteria_state_changed)
 	timer = BOOT_TIMER
 
 
@@ -40,13 +41,11 @@ func on_infectable_area_entered(area: Area2D) -> void:
 		var attacking_phage: PhageAttackComponent = area
 		if attacking_phage.current_state == attacking_phage.States.active:
 			attacking_phage.disable_attack(bacteria)
-			on_infection()
+			# runs infection code by changing the bacteria and then listening to if the bacteria was changed
+			# I know its janky
+			bacteria.change_state(Bacteria.States.infected)
 
 
-func on_infection():
-	bacteria.current_state = Bacteria.States.infected
-	infected.emit()
-	current_infection_state=Infection_States.regular
 
 func _physics_process(delta: float) -> void:
 	
@@ -63,8 +62,10 @@ func _physics_process(delta: float) -> void:
 	match current_infection_state:
 		Infection_States.regular:
 			if timer < WARN_TIME:
-				bacteria.warn_launch()
 				current_infection_state = Infection_States.warned
+		Infection_States.dormant:
+			# so last bit of code doesn't run
+			return
 	
 	if timer < 0:
 		launch_phage_local()
@@ -73,8 +74,15 @@ func _physics_process(delta: float) -> void:
 
 
 func launch_phage_local() -> void:
-	bacteria.current_state = Bacteria.States.dormant
+	current_infection_state = Infection_States.dormant
 	launch_phage.emit()
+
+# made since bacteria changing state is the universal way to communicate infe ction now ig
+func on_bacteria_state_changed(new_state: Bacteria.States, old_state: Bacteria.States) -> void:
+	match new_state:
+		Bacteria.States.infected:
+			current_infection_state=Infection_States.regular
+
 
 func explode(color: Color, direction:Vector2) -> void:
 	var particles: CPUParticles2D = explosion_particles.instantiate()

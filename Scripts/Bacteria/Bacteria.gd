@@ -6,33 +6,48 @@ class_name Bacteria extends RigidBody2D
 
 @export var color_2: Color
 
-@export var fade_timer: float
+@export var LIFETIME: float
 
 @export var READY_TIME: float = 0.75
+
+@export var DORMANT_TIME: float = 1
 
 @export var END_FADE_IN_TIME: float = 1
 
 @export var START_FADE_OUT_TIME: float = 3
 
-@export var DORMANT_TIME: float = 1
-
 @export var WALL_TIME_SCALE: float = 50
 
 @export var ring_sprite: AnimatedSprite2D
 
+# uses signal based system to run code when states change
 enum States {
 	spawning,
 	uninfected,
 	infected,
 	dormant,
-	warned,
 }
+
+signal state_changed
+
+@export var current_state: Bacteria.States = Bacteria.States.spawning
+
+
+enum Fade_States {
+	fading_in,
+	full,
+	fading_out,
+	infected,
+}
+
+signal visual_fade_state_changed
+
+var current_visual_state: Fade_States = Fade_States.fading_in
+
 
 var is_moving_bacteria: bool = false
 
 var desired_velocity: Vector2 = Vector2(0, 0)
-
-var is_warned_of_launch: bool = false
 
 signal tally
 
@@ -40,7 +55,7 @@ signal destroyed
 
 @export var ACCELERATION: float = 100
 
-@export var current_state: Bacteria.States = Bacteria.States.spawning
+
 
 var attached_phage: AttachedPhage = null
 
@@ -58,9 +73,20 @@ func set_colors():
 	pass
 
 func _ready() -> void:
-	modulate.a = 0
-	timer = fade_timer
+	state_changed.connect(on_state_changed_backend)
+	state_changed.connect(on_state_changed)
+	
+	visual_fade_state_changed.connect(on_visual_fade_state_changed_backend)
+	
+	# main purpose is to initialize that one bacteria that starts infected
+	change_state(current_state)
+	change_visual_fade_state(current_visual_state)
+	
+	
+	timer = LIFETIME
 	post_ready()
+	
+	
 
 func _physics_process(delta: float) -> void:
 	
@@ -76,13 +102,13 @@ func _physics_process(delta: float) -> void:
 	match current_state:
 		States.spawning:
 			timer -= delta
-			if fade_timer-timer <= END_FADE_IN_TIME:
-				modulate.a = (fade_timer-timer)/END_FADE_IN_TIME
-			if fade_timer-timer > READY_TIME:
-				ring_sprite.play("initiate")
-				current_state = States.uninfected
+	
+			if LIFETIME-timer > READY_TIME:
+				change_state(States.uninfected)
 		
 		States.uninfected:
+			timer -= delta
+			
 			# deals with wall stuff
 			if get_colliding_bodies().size() > 0 and timer > START_FADE_OUT_TIME:
 				timer -= delta * WALL_TIME_SCALE
@@ -90,33 +116,72 @@ func _physics_process(delta: float) -> void:
 					timer=START_FADE_OUT_TIME
 				
 			# important, 
-			timer -= delta
 			
-			if fade_timer-timer <= END_FADE_IN_TIME:
-				modulate.a = (fade_timer-timer)/END_FADE_IN_TIME
-			
-			if timer <= START_FADE_OUT_TIME:
-				modulate.a = timer/START_FADE_OUT_TIME
 			
 			if timer <= DORMANT_TIME:
-				current_state = States.dormant
-				ring_sprite.play("fade")
+				change_state(States.dormant)
 			
 		States.infected:
 			modulate.a = 1
 		States.dormant:
 			timer -= delta
 			
-			if timer < START_FADE_OUT_TIME:
-				modulate.a = timer/START_FADE_OUT_TIME
 			if timer <= 0 :
 				# pretty sure unifected
-				handle_destruction(false)
-	if is_warned_of_launch:
-		modulate.r += 1 * delta
-		modulate.b -= 1 * delta
-		modulate.g -= 1 * delta
+				handle_destruction()
+	
+	match current_visual_state:
+		Fade_States.fading_in:
+			modulate.a = (LIFETIME-timer)/END_FADE_IN_TIME
+			
+			if LIFETIME-timer >= END_FADE_IN_TIME:
+				change_visual_fade_state(Fade_States.full)
+			
+		Fade_States.full:
+			if timer <= START_FADE_OUT_TIME:
+				change_visual_fade_state(Fade_States.fading_out)
+		Fade_States.fading_out:
+			modulate.a = timer/START_FADE_OUT_TIME
+		
+		Fade_States.infected:
+			pass
 	post_process(delta)
+
+
+func change_state(new_state: States) -> void:
+	var old_state: States = current_state
+	current_state = new_state
+	state_changed.emit(new_state, old_state)
+
+func change_visual_fade_state(new_state: Fade_States) -> void:
+	var old_state: Fade_States = current_visual_state
+	current_visual_state = new_state
+	visual_fade_state_changed.emit(new_state, old_state)
+
+func on_state_changed(new_state: States, old_state: States) -> void:
+	pass
+
+# Handles state change logic that is consistent for every bacteria
+func on_state_changed_backend(new_state: States, old_state: States) -> void:
+	match new_state:
+		States.uninfected:
+			ring_sprite.play("initiate")
+		States.infected:
+			change_visual_fade_state(Fade_States.infected)
+		States.dormant:
+			ring_sprite.play("fade")
+
+func on_visual_fade_state_changed_backend(new_state: Fade_States, old_state: Fade_States) -> void:
+	match new_state:
+		Fade_States.fading_in:
+			modulate.a = 0
+		Fade_States.full:
+			modulate.a = 1
+		Fade_States.infected:
+			modulate.a = 1
+
+
+
 
 func post_process(delta: float) -> void:
 	pass
@@ -129,13 +194,14 @@ func handle_points() -> void:
 		tally.emit(profile.points)
 		
 
-func handle_destruction(was_infected: bool):
+
+
+func handle_destruction():
 	if profile != null:
 		destroyed.emit(profile)
-	if was_infected == true:
-		# print("bacteria demolished with phage")
-		b.phage_count_changed.emit(-1)
+	
+	match current_state:
+		States.infected:
+			# print("bacteria demolished with phage")
+			b.phage_count_changed.emit(-1)
 	queue_free()
-
-func warn_launch():
-	is_warned_of_launch=true

@@ -3,8 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://lr5wblna7yn1" path="res://Scenes/Bacteria/fodder_bacteria.tscn" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://daywjkfo4v7s6" path="res://Scripts/Game Logic/game.gd" id="1_qxrlw"]
 [ext_resource type="Script" uid="uid://dglxspgy53xtw" path="res://Scripts/Game Logic/bacteria_container.gd" id="2_3dryh"]
-[ext_resource type="Resource" uid="uid://ciincweg471po" path="res://Resources/bacteria_profile_array.tres" id="2_wowpa"]
-[ext_resource type="PackedScene" uid="uid://bj8hjkgi7ctik" path="res://Scenes/Special Effects/bacterial_explosion.tscn" id="5_i6g32"]
 [ext_resource type="Theme" uid="uid://t5mc33p2rxgt" path="res://Resources/project_theme.tres" id="6_8ws7j"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
@@ -22,14 +20,13 @@ normal = Vector2(-1, 0)
 script = ExtResource("1_qxrlw")
 score_label = NodePath("CanvasLayer/PanelContainer/MarginContainer/Score Label")
 bacteria_manager = NodePath("Bacteria Manager")
-bacteria_profile_array_resource = ExtResource("2_wowpa")
 
-[node name="Bacteria Manager" type="Node2D" parent="." unique_id=1053127690]
+[node name="Bacteria Manager" type="Node2D" parent="." unique_id=1053127690 node_paths=PackedStringArray("game")]
 script = ExtResource("2_3dryh")
+game = NodePath("..")
 
 [node name="FodderBacteria" parent="Bacteria Manager" unique_id=1087526798 instance=ExtResource("1_ebmjs")]
 position = Vector2(320, 160)
-death_particles = ExtResource("5_i6g32")
 current_state = 2
 
 [node name="Boundaries" type="Node2D" parent="." unique_id=502654836]

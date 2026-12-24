@@ -16,16 +16,14 @@ var death_particles: PackedScene = c.scenes.get("bacterial_explosion_particles")
 # Called when the node enters the scene tree for the first time.
 func post_ready() -> void:
 	
-	if current_state==States.infected:
-		on_infection()
-		infectable_component.on_infection()
+
+	
 	
 	set_colors()
 	infectable_component.launch_phage.connect(launch_phage)
-	infectable_component.infected.connect(on_infection)
-	
-	# setting colors
 
+
+# setting colors
 func set_colors():
 	color = _generate_color()
 	ring_sprite.self_modulate = color
@@ -41,6 +39,13 @@ func post_process(delta: float) -> void:
 		States.infected:
 			var mouse_displacement: Vector2 = get_global_mouse_position() - global_position
 			inner_phage_sprite.rotation = mouse_displacement.angle()
+	
+	
+	match infectable_component.current_infection_state:
+		infectable_component.Infection_States.warned:
+			modulate.r += 1 * delta
+			modulate.b -= 1 * delta
+			modulate.g -= 1 * delta
 	
 	# pass on colors
 	
@@ -68,10 +73,9 @@ func launch_phage():
 	if attached_phage != null:
 		attached_phage.explode(mouse_displacement.normalized())
 	
-	
-	handle_destruction(true)
+	handle_destruction()
 
-
-func on_infection():
-	#SFX
-	inner_phage_sprite.play("infected") 
+func on_state_changed(new_state: States, old_state: States) -> void:
+	match new_state:
+		States.infected:
+			inner_phage_sprite.play("infected") 
