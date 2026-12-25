@@ -13,7 +13,7 @@ config_version=5
 config/name="Phage Therapy"
 run/main_scene="uid://vni6rwa2r3bb"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://bg6dlyuxn3sk2"
 
 [audio]
 
@@ -27,6 +27,7 @@ b="*uid://b2doxw7fe3xsq"
 SceneTransition="*uid://bcxvtgvnahaqy"
 d="*uid://dvtqk2woh5ybe"
 MusicPlayer="*uid://bs15mfy1si4r1"
+GameInitializer="*uid://c7k0oyvc8bn3h"
 
 [display]
 

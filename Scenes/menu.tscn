@@ -26,18 +26,14 @@ normal = Vector2(-1, 0)
 
 [node name="Menu" type="CanvasLayer" unique_id=1635830311 node_paths=PackedStringArray("sfx_slider", "music_slider", "main_menu", "options_menu")]
 script = ExtResource("1_cayip")
-sfx_slider = NodePath("Options/MarginContainer/VBoxContainer/HBoxContainer/SFX Slider")
-music_slider = NodePath("Options/MarginContainer/VBoxContainer/HBoxContainer2/Music Slider")
-main_menu = NodePath("Main_Menu")
-options_menu = NodePath("Options")
+sfx_slider = NodePath("Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer/SFX Slider")
+music_slider = NodePath("Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer2/Music Slider")
+main_menu = NodePath("Menu Container/Main_Menu")
+options_menu = NodePath("Menu Container/Options")
 
-[node name="Control" type="Control" parent="." unique_id=1923476641]
-layout_mode = 3
-anchors_preset = 0
-size_flags_horizontal = 4
-size_flags_vertical = 4
+[node name="Title Container" type="Node2D" parent="." unique_id=1845782012]
 
-[node name="Title4" type="TextureRect" parent="." unique_id=1647301892]
+[node name="Title4" type="TextureRect" parent="Title Container" unique_id=1647301892]
 modulate = Color(0.03137255, 0, 0.38431373, 0.5686275)
 offset_right = 640.0
 offset_bottom = 320.0
@@ -47,7 +43,7 @@ RANDOM_ACCELERATION = 135.0
 INWARD_ACCELERATION = 50.0
 DRAG = 0.9
 
-[node name="Title3" type="TextureRect" parent="." unique_id=1747117950]
+[node name="Title3" type="TextureRect" parent="Title Container" unique_id=1747117950]
 modulate = Color(0.14509805, 0.03137255, 1, 0.6)
 offset_left = -3.0
 offset_right = 637.0
@@ -57,7 +53,7 @@ script = ExtResource("3_wbdvm")
 RANDOM_ACCELERATION = 120.0
 INWARD_ACCELERATION = 50.0
 
-[node name="Title2" type="TextureRect" parent="." unique_id=129381569]
+[node name="Title2" type="TextureRect" parent="Title Container" unique_id=129381569]
 modulate = Color(0.5663222, 0.6834349, 1, 0.8862745)
 offset_left = 3.0
 offset_right = 643.0
@@ -66,14 +62,17 @@ texture = ExtResource("1_xhh6f")
 script = ExtResource("3_wbdvm")
 INWARD_ACCELERATION = 50.0
 
-[node name="Title" type="TextureRect" parent="." unique_id=676309951]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Title" type="TextureRect" parent="Title Container" unique_id=676309951]
+offset_right = 640.0
+offset_bottom = 320.0
 texture = ExtResource("1_xhh6f")
 script = ExtResource("3_wbdvm")
 RANDOM_ACCELERATION = 0.0
 
-[node name="Main_Menu" type="PanelContainer" parent="." unique_id=134247746]
+[node name="Menu Container" type="Node" parent="." unique_id=1300959281]
+
+[node name="Main_Menu" type="PanelContainer" parent="Menu Container" unique_id=134247746]
+visible = false
 anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.65
@@ -83,27 +82,27 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_1rerr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Main_Menu" unique_id=893505711]
+[node name="MarginContainer" type="MarginContainer" parent="Menu Container/Main_Menu" unique_id=893505711]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Main_Menu/MarginContainer" unique_id=955701102]
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu Container/Main_Menu/MarginContainer" unique_id=955701102]
 layout_mode = 2
 
-[node name="TextureButton" type="TextureButton" parent="Main_Menu/MarginContainer/VBoxContainer" unique_id=674435224]
+[node name="TextureButton" type="TextureButton" parent="Menu Container/Main_Menu/MarginContainer/VBoxContainer" unique_id=674435224]
 layout_mode = 2
 texture_normal = ExtResource("5_6swd7")
 texture_hover = ExtResource("6_7qvly")
 
-[node name="OptionsButton" type="TextureButton" parent="Main_Menu/MarginContainer/VBoxContainer" unique_id=1082589580]
+[node name="OptionsButton" type="TextureButton" parent="Menu Container/Main_Menu/MarginContainer/VBoxContainer" unique_id=1082589580]
 layout_mode = 2
 texture_normal = ExtResource("7_g8i7c")
 texture_hover = ExtResource("8_23t3j")
 
-[node name="Options" type="PanelContainer" parent="." unique_id=1186418209]
+[node name="Options" type="PanelContainer" parent="Menu Container" unique_id=1186418209]
 visible = false
 anchors_preset = -1
 anchor_left = 0.39
@@ -112,62 +111,89 @@ anchor_right = 0.61
 anchor_bottom = 0.65
 theme = ExtResource("1_1rerr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Options" unique_id=725863839]
+[node name="MarginContainer" type="MarginContainer" parent="Menu Container/Options" unique_id=725863839]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Options/MarginContainer" unique_id=1968079171]
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu Container/Options/MarginContainer" unique_id=1968079171]
 layout_mode = 2
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="Options/MarginContainer/VBoxContainer" unique_id=1656006317]
+[node name="HBoxContainer3" type="HBoxContainer" parent="Menu Container/Options/MarginContainer/VBoxContainer" unique_id=1656006317]
 layout_mode = 2
 alignment = 2
 
-[node name="Label" type="Label" parent="Options/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=973427462]
+[node name="Label" type="Label" parent="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=973427462]
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(-46.06, 0)
 text = "Options"
 
-[node name="Close Options" type="TextureButton" parent="Options/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1577152736]
+[node name="Close Options" type="TextureButton" parent="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1577152736]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 texture_normal = ExtResource("7_6swd7")
 texture_hover = ExtResource("10_8ph6h")
 
-[node name="HSeparator" type="HSeparator" parent="Options/MarginContainer/VBoxContainer" unique_id=1163629653]
+[node name="HSeparator" type="HSeparator" parent="Menu Container/Options/MarginContainer/VBoxContainer" unique_id=1163629653]
 layout_mode = 2
 
-[node name="HBoxContainer" type="VBoxContainer" parent="Options/MarginContainer/VBoxContainer" unique_id=1121677874]
+[node name="HBoxContainer" type="VBoxContainer" parent="Menu Container/Options/MarginContainer/VBoxContainer" unique_id=1121677874]
 layout_mode = 2
 
-[node name="SFX label" type="Label" parent="Options/MarginContainer/VBoxContainer/HBoxContainer" unique_id=388508867]
+[node name="SFX label" type="Label" parent="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer" unique_id=388508867]
 layout_mode = 2
 text = "SFX Volume"
 
-[node name="SFX Slider" type="HSlider" parent="Options/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1630204370]
+[node name="SFX Slider" type="HSlider" parent="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1630204370]
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 2.0
 step = 0.1
 
-[node name="HBoxContainer2" type="VBoxContainer" parent="Options/MarginContainer/VBoxContainer" unique_id=152351995]
+[node name="HBoxContainer2" type="VBoxContainer" parent="Menu Container/Options/MarginContainer/VBoxContainer" unique_id=152351995]
 layout_mode = 2
 
-[node name="Music label" type="Label" parent="Options/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1468108021]
+[node name="Music label" type="Label" parent="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1468108021]
 layout_mode = 2
 text = "Music Volume"
 
-[node name="Music Slider" type="HSlider" parent="Options/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=590816420]
+[node name="Music Slider" type="HSlider" parent="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=590816420]
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
 step = 0.05
+
+[node name="Gamemodes" type="PanelContainer" parent="Menu Container" unique_id=1778174210]
+visible = false
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.65
+anchor_right = 0.5
+anchor_bottom = 0.65
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1rerr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu Container/Gamemodes" unique_id=759333760]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu Container/Gamemodes/MarginContainer" unique_id=1124774299]
+layout_mode = 2
+
+[node name="Standard Button" type="Button" parent="Menu Container/Gamemodes/MarginContainer/VBoxContainer" unique_id=1684447394]
+modulate = Color(0.5882353, 0.69803923, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Standard"
+
+[node name="Competition Settings" type="PanelContainer" parent="Menu Container" unique_id=1777152735]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=1091797970]
 layer = -3
@@ -219,10 +245,12 @@ metadata/_custom_type_script = "uid://dglxspgy53xtw"
 [node name="Foreground" type="ColorRect" parent="Background" unique_id=1583868956]
 offset_right = 640.0
 offset_bottom = 320.0
-color = Color(0.015686275, 0.02745098, 0.03137255, 0.69803923)
+color = Color(0.015686275, 0.02745098, 0.03137255, 0.49411765)
 
-[connection signal="button_down" from="Main_Menu/MarginContainer/VBoxContainer/TextureButton" to="." method="_on_texture_button_button_down"]
-[connection signal="button_down" from="Main_Menu/MarginContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_button_down"]
-[connection signal="button_down" from="Options/MarginContainer/VBoxContainer/HBoxContainer3/Close Options" to="." method="_on_close_options_button_down"]
-[connection signal="drag_ended" from="Options/MarginContainer/VBoxContainer/HBoxContainer/SFX Slider" to="." method="_on_sfx_slider_drag_ended"]
-[connection signal="drag_ended" from="Options/MarginContainer/VBoxContainer/HBoxContainer2/Music Slider" to="." method="_on_music_slider_drag_ended"]
+[node name="Menu State Machine" type="Node" parent="." unique_id=2048675049]
+
+[connection signal="button_down" from="Menu Container/Main_Menu/MarginContainer/VBoxContainer/TextureButton" to="." method="_on_texture_button_button_down"]
+[connection signal="button_down" from="Menu Container/Main_Menu/MarginContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_button_down"]
+[connection signal="button_down" from="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer3/Close Options" to="." method="_on_close_options_button_down"]
+[connection signal="drag_ended" from="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer/SFX Slider" to="." method="_on_sfx_slider_drag_ended"]
+[connection signal="drag_ended" from="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer2/Music Slider" to="." method="_on_music_slider_drag_ended"]

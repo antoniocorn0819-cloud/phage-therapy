@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ctv2t1j1uag2h" path="res://Scenes/Game Composition/game.tscn" id="1_t3bu5"]
 [ext_resource type="Theme" uid="uid://t5mc33p2rxgt" path="res://Resources/project_theme.tres" id="3_8468k"]
 [ext_resource type="Texture2D" uid="uid://iqvo2ywgcsly" path="res://Assets/Visual/UI/game over.png" id="3_i1duv"]
+[ext_resource type="StyleBox" uid="uid://brogsfafru8ck" path="res://Resources/UI/grey_box.tres" id="4_ruhea"]
 [ext_resource type="Texture2D" uid="uid://ci031ku61osqt" path="res://Assets/Visual/UI/high score.png" id="5_eo5c6"]
 [ext_resource type="Texture2D" uid="uid://ppewn74deha1" path="res://Assets/Visual/UI/regular score.png" id="5_nodpk"]
 [ext_resource type="Texture2D" uid="uid://do0cupwrcwo7q" path="res://Assets/Visual/UI/again button.png" id="7_oxjqj"]
@@ -148,13 +149,6 @@ _data = {
 &"game_over": SubResource("Animation_1fqkj")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8468k"]
-bg_color = Color(0.05490196, 0.06666667, 0.0627451, 0.65882355)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
 bg_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
 corner_radius_top_left = 5
@@ -255,7 +249,7 @@ layout_mode = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=639597380]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8468k")
+theme_override_styles/panel = ExtResource("4_ruhea")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=1381921702]
 layout_mode = 2
@@ -283,6 +277,7 @@ layout_mode = 2
 
 [node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2127125645]
 layout_mode = 2
+theme_override_styles/panel = ExtResource("4_ruhea")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2" unique_id=1445308620]
 layout_mode = 2

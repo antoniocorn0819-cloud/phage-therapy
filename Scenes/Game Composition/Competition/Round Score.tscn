@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://d2vd56nv1w6fu"]
+
+[ext_resource type="Theme" uid="uid://t5mc33p2rxgt" path="res://Resources/project_theme.tres" id="1_lmf3o"]
+[ext_resource type="Script" uid="uid://rwolp23fmbp1" path="res://Scripts/Game Logic/Competition/round_score.gd" id="2_pp24e"]
+
+[node name="RoundScore" type="PanelContainer" unique_id=898331292]
+offset_right = 103.0
+offset_bottom = 21.0
+size_flags_horizontal = 3
+theme = ExtResource("1_lmf3o")
+script = ExtResource("2_pp24e")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=698077786]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=722769353]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=1155587337]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 1
+
+[node name="Round Number Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer" unique_id=946744929]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Round 1"
+horizontal_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="MarginContainer/HBoxContainer" unique_id=901006434]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=1679788690]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 1
+
+[node name="Round Score Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer2" unique_id=1823410844]
+unique_name_in_owner = true
+layout_mode = 2
+text = "200"
+horizontal_alignment = 1

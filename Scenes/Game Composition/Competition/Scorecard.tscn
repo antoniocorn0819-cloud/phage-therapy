@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://dmtw1m8mwgrkx"]
+
+[ext_resource type="Script" uid="uid://jr7ob1to48ev" path="res://Scripts/Game Logic/Competition/scorecard.gd" id="1_v0bj8"]
+[ext_resource type="Theme" uid="uid://t5mc33p2rxgt" path="res://Resources/project_theme.tres" id="2_agqqn"]
+[ext_resource type="Texture2D" uid="uid://cf8jcw01exrh4" path="res://Assets/Visual/UI/close.png" id="3_4xqu1"]
+[ext_resource type="Texture2D" uid="uid://ce13fx6y845fh" path="res://Assets/Visual/UI/close_hover.png" id="4_qgpgv"]
+[ext_resource type="PackedScene" uid="uid://d2vd56nv1w6fu" path="res://Scenes/Game Composition/Competition/Round Score.tscn" id="5_agqqn"]
+
+[node name="Scorecard" type="CanvasLayer" unique_id=1173232894 node_paths=PackedStringArray("round_score_panel_container", "average_score_label")]
+script = ExtResource("1_v0bj8")
+round_score_panel_container = NodePath("Score/PanelContainer/MarginContainer/HBoxContainer/Individual Scores")
+average_score_label = NodePath("Score/PanelContainer/MarginContainer/HBoxContainer/PanelContainer/Average Score/MarginContainer/Average Score")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1365386002]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.037832867, 0.051484123, 0.09404489, 1)
+
+[node name="Exit Button" type="TextureButton" parent="." unique_id=1222358945]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_bottom = 24.0
+grow_horizontal = 0
+theme = ExtResource("2_agqqn")
+texture_normal = ExtResource("3_4xqu1")
+texture_hover = ExtResource("4_qgpgv")
+
+[node name="Score" type="Control" parent="." unique_id=1240129733]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Score" unique_id=51795150]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.3
+anchor_right = 0.8
+anchor_bottom = 0.8
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("2_agqqn")
+
+[node name="MarginContainer" type="MarginContainer" parent="Score/PanelContainer" unique_id=1424022883]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Score/PanelContainer/MarginContainer" unique_id=570392887]
+layout_mode = 2
+alignment = 1
+
+[node name="Individual Scores" type="VBoxContainer" parent="Score/PanelContainer/MarginContainer/HBoxContainer" unique_id=991199793]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RoundScore" parent="Score/PanelContainer/MarginContainer/HBoxContainer/Individual Scores" unique_id=898331292 instance=ExtResource("5_agqqn")]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Score/PanelContainer/MarginContainer/HBoxContainer" unique_id=1920617778]
+layout_mode = 2
+
+[node name="Average Score" type="VBoxContainer" parent="Score/PanelContainer/MarginContainer/HBoxContainer/PanelContainer" unique_id=1380785221]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Score/PanelContainer/MarginContainer/HBoxContainer/PanelContainer/Average Score" unique_id=14464468]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Score/PanelContainer/MarginContainer/HBoxContainer/PanelContainer/Average Score/PanelContainer" unique_id=2073637972]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Score/PanelContainer/MarginContainer/HBoxContainer/PanelContainer/Average Score/PanelContainer/MarginContainer" unique_id=1858075621]
+layout_mode = 2
+text = "Average Score"
+
+[node name="MarginContainer" type="MarginContainer" parent="Score/PanelContainer/MarginContainer/HBoxContainer/PanelContainer/Average Score" unique_id=858546879]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Average Score" type="Label" parent="Score/PanelContainer/MarginContainer/HBoxContainer/PanelContainer/Average Score/MarginContainer" unique_id=1446184106]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "1"
+horizontal_alignment = 1
+
+[connection signal="button_down" from="Exit Button" to="." method="_on_exit_button_button_down"]
