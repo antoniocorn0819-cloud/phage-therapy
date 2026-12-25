@@ -4,9 +4,7 @@ extends CanvasLayer
 
 @export var music_slider: Slider
 
-@export var main_menu: Control
-
-@export var options_menu: Control
+@export var main_menu: UI_State
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,15 +12,15 @@ func _ready() -> void:
 	sfx_slider.value = AudioServer.get_bus_volume_linear(2)
 	music_slider.value = AudioServer.get_bus_volume_linear(1)
 	
+	main_menu.enter()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 
 
-func _on_texture_button_button_down() -> void:
-	SceneTransition.change_scene("res://Scenes/Game Composition/Game_Container.tscn")
-	MusicPlayer.switch_song("infect")
+
+	
 
 
 
@@ -39,15 +37,8 @@ func _on_sfx_slider_drag_ended(value_changed: bool) -> void:
 
 # handling swapping menus
 
-
-func _on_options_button_button_down() -> void:
-	options_menu.visible=true
-	main_menu.visible=false
-
-
-
-
-
-func _on_close_options_button_down() -> void:
-	main_menu.visible=true
-	options_menu.visible=false
+# for standard gamemode
+func _on_standard_button_button_down() -> void:
+	GameInitializer.initiate_standard()
+	SceneTransition.change_scene("res://Scenes/Game Composition/Game_Container.tscn")
+	MusicPlayer.switch_song("infect")

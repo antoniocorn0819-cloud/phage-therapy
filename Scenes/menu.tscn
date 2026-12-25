@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://pkk8qoqtfu5x" path="res://Scripts/Game Logic/menu_script.gd" id="1_cayip"]
 [ext_resource type="Texture2D" uid="uid://binwjwjrtxt1f" path="res://Assets/Visual/UI/Main_Menu/Title_Text.png" id="1_xhh6f"]
 [ext_resource type="Script" uid="uid://k20iq2ar2ovk" path="res://Scenes/title.gd" id="3_wbdvm"]
+[ext_resource type="Script" uid="uid://chudk5ahcb45a" path="res://Scripts/Game Logic/UI/Main Menu/main_menu-main.gd" id="4_23t3j"]
 [ext_resource type="Script" uid="uid://daywjkfo4v7s6" path="res://Scripts/Game Logic/game.gd" id="4_wwsa2"]
 [ext_resource type="Texture2D" uid="uid://bundgke7w6ayf" path="res://Assets/Visual/UI/play_button.png" id="5_6swd7"]
 [ext_resource type="Script" uid="uid://dglxspgy53xtw" path="res://Scripts/Game Logic/bacteria_container.gd" id="5_jsrd8"]
@@ -12,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://djwijewi5sj75" path="res://Assets/Visual/UI/options_button.png" id="7_g8i7c"]
 [ext_resource type="Texture2D" uid="uid://brpwweyxe67s7" path="res://Assets/Visual/UI/options_button_hover.png" id="8_23t3j"]
 [ext_resource type="Texture2D" uid="uid://ce13fx6y845fh" path="res://Assets/Visual/UI/close_hover.png" id="10_8ph6h"]
+[ext_resource type="Script" uid="uid://b2srf6ignysjk" path="res://Scripts/Game Logic/UI/Main Menu/main_menu-options.gd" id="14_8ph6h"]
+[ext_resource type="Script" uid="uid://di47pmiirhtx0" path="res://Scripts/Game Logic/UI/Main Menu/main_menu-gamemodes.gd" id="15_5ti5v"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jsrd8"]
 normal = Vector2(0, 1)
@@ -24,12 +27,11 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6swd7"]
 normal = Vector2(-1, 0)
 
-[node name="Menu" type="CanvasLayer" unique_id=1635830311 node_paths=PackedStringArray("sfx_slider", "music_slider", "main_menu", "options_menu")]
+[node name="Menu" type="CanvasLayer" unique_id=1635830311 node_paths=PackedStringArray("sfx_slider", "music_slider", "main_menu")]
 script = ExtResource("1_cayip")
 sfx_slider = NodePath("Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer/SFX Slider")
 music_slider = NodePath("Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer2/Music Slider")
-main_menu = NodePath("Menu Container/Main_Menu")
-options_menu = NodePath("Menu Container/Options")
+main_menu = NodePath("Main")
 
 [node name="Title Container" type="Node2D" parent="." unique_id=1845782012]
 
@@ -92,7 +94,7 @@ theme_override_constants/margin_bottom = 5
 [node name="VBoxContainer" type="VBoxContainer" parent="Menu Container/Main_Menu/MarginContainer" unique_id=955701102]
 layout_mode = 2
 
-[node name="TextureButton" type="TextureButton" parent="Menu Container/Main_Menu/MarginContainer/VBoxContainer" unique_id=674435224]
+[node name="Gamemodes Button" type="TextureButton" parent="Menu Container/Main_Menu/MarginContainer/VBoxContainer" unique_id=674435224]
 layout_mode = 2
 texture_normal = ExtResource("5_6swd7")
 texture_hover = ExtResource("6_7qvly")
@@ -247,10 +249,29 @@ offset_right = 640.0
 offset_bottom = 320.0
 color = Color(0.015686275, 0.02745098, 0.03137255, 0.49411765)
 
-[node name="Menu State Machine" type="Node" parent="." unique_id=2048675049]
+[node name="Main" type="Node" parent="." unique_id=423828502 node_paths=PackedStringArray("ui")]
+script = ExtResource("4_23t3j")
+id = "main"
+ui = NodePath("../Menu Container/Main_Menu")
 
-[connection signal="button_down" from="Menu Container/Main_Menu/MarginContainer/VBoxContainer/TextureButton" to="." method="_on_texture_button_button_down"]
+[node name="Options" type="Node" parent="Main" unique_id=2020908648 node_paths=PackedStringArray("ui")]
+script = ExtResource("14_8ph6h")
+id = "options"
+ui = NodePath("../../Menu Container/Options")
+metadata/_custom_type_script = "uid://dwipi81av7l1i"
+
+[node name="Gamemodes" type="Node" parent="Main" unique_id=1380682720 node_paths=PackedStringArray("ui")]
+script = ExtResource("15_5ti5v")
+id = "gamemodes"
+ui = NodePath("../../Menu Container/Gamemodes")
+metadata/_custom_type_script = "uid://dwipi81av7l1i"
+
+[connection signal="button_down" from="Menu Container/Main_Menu/MarginContainer/VBoxContainer/Gamemodes Button" to="." method="_on_texture_button_button_down"]
+[connection signal="button_down" from="Menu Container/Main_Menu/MarginContainer/VBoxContainer/Gamemodes Button" to="Main" method="_on_gamemodes_button_button_down"]
 [connection signal="button_down" from="Menu Container/Main_Menu/MarginContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_button_down"]
+[connection signal="button_down" from="Menu Container/Main_Menu/MarginContainer/VBoxContainer/OptionsButton" to="Main" method="_on_options_button_button_down"]
 [connection signal="button_down" from="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer3/Close Options" to="." method="_on_close_options_button_down"]
+[connection signal="button_down" from="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer3/Close Options" to="Main/Options" method="_on_close_options_button_down"]
 [connection signal="drag_ended" from="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer/SFX Slider" to="." method="_on_sfx_slider_drag_ended"]
 [connection signal="drag_ended" from="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer2/Music Slider" to="." method="_on_music_slider_drag_ended"]
+[connection signal="button_down" from="Menu Container/Gamemodes/MarginContainer/VBoxContainer/Standard Button" to="." method="_on_standard_button_button_down"]

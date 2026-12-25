@@ -23,13 +23,13 @@ func _ready() -> void:
 	
 	
 	# To test, i'm going to initialize a competition
-	current_atributes = [Attributes.competition, Attributes.seeded]
-	current_round = 1
-	total_rounds = 3
-
 
 
 func advance_round(score: int) -> void:
 	current_round += 1
 	score_array.append(score)
 	print(score_array)
+
+
+func initiate_standard() -> void:
+	current_atributes = [Attributes.regular]
