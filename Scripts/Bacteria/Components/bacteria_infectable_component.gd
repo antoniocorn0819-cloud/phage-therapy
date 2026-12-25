@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	match bacteria.current_state:
 		Bacteria.States.infected:
 			timer -= delta
-			if Input.is_action_just_pressed("ui_accept"):
+			if Input.is_action_just_pressed("click"):
 				launch_phage_local()
 				# Return is important, otherwise duplication
 				# Cannot be called twice or else bugs happen
