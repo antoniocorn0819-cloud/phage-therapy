@@ -37,3 +37,8 @@ func advance_round(score: int) -> void:
 
 func initiate_standard() -> void:
 	current_atributes = [Attributes.regular]
+
+func initiate_competition() -> void:
+	current_round = 1
+	total_rounds = 3
+	current_atributes = [Attributes.competition, Attributes.set_seed]

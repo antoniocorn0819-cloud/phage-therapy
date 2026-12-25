@@ -343,4 +343,4 @@ metadata/_custom_type_script = "uid://dwipi81av7l1i"
 [connection signal="drag_ended" from="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer2/Music Slider" to="." method="_on_music_slider_drag_ended"]
 [connection signal="button_down" from="Menu Container/Gamemodes/MarginContainer/VBoxContainer/Standard Button" to="." method="_on_standard_button_button_down"]
 [connection signal="button_down" from="Menu Container/Gamemodes/MarginContainer/VBoxContainer/Competition Button" to="Main/Gamemodes" method="_on_competition_button_button_down"]
-[connection signal="button_down" from="Menu Container/Competition Settings/MarginContainer/VBoxContainer/Competition Start Button" to="Main/Gamemodes" method="_on_competition_start_button_button_down"]
+[connection signal="button_down" from="Menu Container/Competition Settings/MarginContainer/VBoxContainer/Competition Start Button" to="Main/Gamemodes/Competition Settings" method="_on_competition_start_button_button_down"]
