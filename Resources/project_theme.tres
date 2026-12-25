@@ -2,6 +2,8 @@
 
 [ext_resource type="AudioStream" uid="uid://ck06o4wvm1yjj" path="res://Assets/Audio/Phage/UI/click.mp3" id="1_vgpi8"]
 [ext_resource type="StyleBox" uid="uid://ck715emx74wj1" path="res://Resources/UI/default_stylebox.tres" id="2_kyxlw"]
+[ext_resource type="StyleBox" uid="uid://csvn2bex1utqb" path="res://Resources/UI/Buttons/hover_button_stylebox_white.tres" id="2_vnomo"]
+[ext_resource type="StyleBox" uid="uid://b4nckjsj3rsrj" path="res://Resources/UI/Buttons/default_stylebox_white.tres" id="3_31w87"]
 [ext_resource type="StyleBox" uid="uid://dd0uovk4otty8" path="res://Resources/UI/default_seperator.tres" id="3_r301a"]
 
 [sub_resource type="SystemFont" id="SystemFont_57qmd"]
@@ -11,5 +13,9 @@ font_names = PackedStringArray("Times New Roman")
 [resource]
 default_font = SubResource("SystemFont_57qmd")
 BaseButton/sounds/pressed_sound = ExtResource("1_vgpi8")
+Button/font_sizes/font_size = 32
+Button/styles/hover = ExtResource("2_vnomo")
+Button/styles/normal = ExtResource("3_31w87")
+Button/styles/pressed = ExtResource("3_31w87")
 PanelContainer/styles/panel = ExtResource("2_kyxlw")
 Separator/styles/separator = ExtResource("3_r301a")

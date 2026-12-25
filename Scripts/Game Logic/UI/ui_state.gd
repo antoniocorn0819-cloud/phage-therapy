@@ -12,6 +12,7 @@ var active: bool = false
 
 
 func _ready():
+	
 	for child in get_children():
 		if child is UI_State:
 			substates.set(child.id, child)

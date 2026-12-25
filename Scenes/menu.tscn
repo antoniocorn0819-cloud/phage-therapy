@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://ce13fx6y845fh" path="res://Assets/Visual/UI/close_hover.png" id="10_8ph6h"]
 [ext_resource type="Script" uid="uid://b2srf6ignysjk" path="res://Scripts/Game Logic/UI/Main Menu/main_menu-options.gd" id="14_8ph6h"]
 [ext_resource type="Script" uid="uid://di47pmiirhtx0" path="res://Scripts/Game Logic/UI/Main Menu/main_menu-gamemodes.gd" id="15_5ti5v"]
+[ext_resource type="Script" uid="uid://byvf65i4s28py" path="res://Scripts/Game Logic/UI/Main Menu/main_menu-competition_settings.gd" id="16_1by5w"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jsrd8"]
 normal = Vector2(0, 1)
@@ -182,20 +183,80 @@ theme = ExtResource("1_1rerr")
 
 [node name="MarginContainer" type="MarginContainer" parent="Menu Container/Gamemodes" unique_id=759333760]
 layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Menu Container/Gamemodes/MarginContainer" unique_id=1124774299]
 layout_mode = 2
 
 [node name="Standard Button" type="Button" parent="Menu Container/Gamemodes/MarginContainer/VBoxContainer" unique_id=1684447394]
-modulate = Color(0.5882353, 0.69803923, 1, 1)
+modulate = Color(0, 0.8101794, 0.8107444, 1)
 layout_mode = 2
+theme = ExtResource("1_1rerr")
 theme_override_font_sizes/font_size = 32
 text = "Standard"
 
+[node name="Competition Button" type="Button" parent="Menu Container/Gamemodes/MarginContainer/VBoxContainer" unique_id=465106499]
+modulate = Color(0.89270467, 0.34493324, 0.7718769, 1)
+layout_mode = 2
+text = "Competition"
+
 [node name="Competition Settings" type="PanelContainer" parent="Menu Container" unique_id=1777152735]
 visible = false
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.65
+anchor_right = 0.5
+anchor_bottom = 0.65
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1rerr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu Container/Competition Settings" unique_id=68423079]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu Container/Competition Settings/MarginContainer" unique_id=625933299]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Menu Container/Competition Settings/MarginContainer/VBoxContainer" unique_id=1835168403]
+layout_mode = 2
+text = "Please don't type in some bullshit"
+
+[node name="PanelContainer" type="PanelContainer" parent="Menu Container/Competition Settings/MarginContainer/VBoxContainer" unique_id=1516769878]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu Container/Competition Settings/MarginContainer/VBoxContainer/PanelContainer" unique_id=1653875000]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Menu Container/Competition Settings/MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=2139446434]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Menu Container/Competition Settings/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=625117062]
+layout_mode = 2
+text = "Seed"
+
+[node name="VSeparator" type="VSeparator" parent="Menu Container/Competition Settings/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1715427334]
+layout_mode = 2
+
+[node name="TextEdit" type="TextEdit" parent="Menu Container/Competition Settings/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=874696750]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "your seed here"
+scroll_fit_content_height = true
+
+[node name="Competition Start Button" type="Button" parent="Menu Container/Competition Settings/MarginContainer/VBoxContainer" unique_id=1621431493]
+layout_mode = 2
+text = "Start"
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=1091797970]
 layer = -3
@@ -266,6 +327,12 @@ id = "gamemodes"
 ui = NodePath("../../Menu Container/Gamemodes")
 metadata/_custom_type_script = "uid://dwipi81av7l1i"
 
+[node name="Competition Settings" type="Node" parent="Main/Gamemodes" unique_id=126483449 node_paths=PackedStringArray("ui")]
+script = ExtResource("16_1by5w")
+id = "competition_settings"
+ui = NodePath("../../../Menu Container/Competition Settings")
+metadata/_custom_type_script = "uid://dwipi81av7l1i"
+
 [connection signal="button_down" from="Menu Container/Main_Menu/MarginContainer/VBoxContainer/Gamemodes Button" to="." method="_on_texture_button_button_down"]
 [connection signal="button_down" from="Menu Container/Main_Menu/MarginContainer/VBoxContainer/Gamemodes Button" to="Main" method="_on_gamemodes_button_button_down"]
 [connection signal="button_down" from="Menu Container/Main_Menu/MarginContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_button_down"]
@@ -275,3 +342,5 @@ metadata/_custom_type_script = "uid://dwipi81av7l1i"
 [connection signal="drag_ended" from="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer/SFX Slider" to="." method="_on_sfx_slider_drag_ended"]
 [connection signal="drag_ended" from="Menu Container/Options/MarginContainer/VBoxContainer/HBoxContainer2/Music Slider" to="." method="_on_music_slider_drag_ended"]
 [connection signal="button_down" from="Menu Container/Gamemodes/MarginContainer/VBoxContainer/Standard Button" to="." method="_on_standard_button_button_down"]
+[connection signal="button_down" from="Menu Container/Gamemodes/MarginContainer/VBoxContainer/Competition Button" to="Main/Gamemodes" method="_on_competition_button_button_down"]
+[connection signal="button_down" from="Menu Container/Competition Settings/MarginContainer/VBoxContainer/Competition Start Button" to="Main/Gamemodes" method="_on_competition_start_button_button_down"]

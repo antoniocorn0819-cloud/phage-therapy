@@ -4,7 +4,8 @@ extends Node
 enum Attributes {
 	regular,
 	competition,
-	seeded,
+	random_seed,
+	set_seed,
 	custom,
 }
 
@@ -16,6 +17,9 @@ var total_rounds: int = 0
 var score_array: Array
 
 var session_high_score: int = 0
+
+var set_seed: String = "test"
+
 
 func _ready() -> void:
 	# parameter of score
