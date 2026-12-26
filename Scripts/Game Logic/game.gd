@@ -39,8 +39,19 @@ func _ready() -> void:
 	bacteria_manager.infectable_spawn_cap = inital_infectable_spawn_cap
 	bacteria_manager.hazard_spawn_cap = initial_hazard_spawn_cap
 	
+	
+	
+	
 	master_randomizer = RandomNumberGenerator.new()
-	master_randomizer.seed = main_seed
+	
+	
+	for attribute in GameInitializer.current_atributes:
+		match attribute:
+			GameInitializer.Attributes.set_seed:
+				master_randomizer.seed = GameInitializer.set_seed.hash()
+			GameInitializer.Attributes.random_seed:
+				master_randomizer.seed = randi()
+	
 	
 	
 	infectable_randomizer = RandomNumberGenerator.new()

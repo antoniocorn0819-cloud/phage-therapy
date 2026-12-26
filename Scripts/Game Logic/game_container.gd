@@ -7,13 +7,12 @@ extends Node
 @export var game: GameManager
 
 @export var scientist_sprite: AnimatedSprite2D
+@export var round_label: Label
 
 @export var high_score_label: Label
 @export var regular_score_label : Label
 
 @export var status_panel: TextureRect
-
-var high_score_texture: Texture2D = preload("res://Assets/Visual/UI/high score panel.png")
 
 const PERCENT_DISSAPOINTING: float = 0.1
 
@@ -36,7 +35,9 @@ func _ready() -> void:
 			GameInitializer.Attributes.regular:
 				GameInitializer.session_high_score = d.data.high_score
 			GameInitializer.Attributes.competition:
-				pass
+				scientist_sprite.play("competition")
+				round_label.text = str(GameInitializer.current_round)
+				status_panel.texture = c.panel_textures.get("competition")
 	
 	
 	b.game_over.connect(initiate_game_over)
@@ -88,7 +89,7 @@ func initiate_game_over() -> void:
 						scientist_sprite.play("great")
 					Ending.high_score:
 						scientist_sprite.play("high_score")
-						status_panel.texture = high_score_texture
+						status_panel.texture = c.panel_textures.get("high_score")
 				
 				# Updating Labels
 				d.data.high_score = GameInitializer.session_high_score

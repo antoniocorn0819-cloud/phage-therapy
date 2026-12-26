@@ -36,9 +36,11 @@ func advance_round(score: int) -> void:
 
 
 func initiate_standard() -> void:
-	current_atributes = [Attributes.regular]
+	current_atributes = [Attributes.regular, Attributes.random_seed]
 
-func initiate_competition() -> void:
+func initiate_competition(entered_seed: String, entered_rounds: int) -> void:
+	score_array = []
 	current_round = 1
-	total_rounds = 3
+	total_rounds = entered_rounds
+	set_seed = entered_seed
 	current_atributes = [Attributes.competition, Attributes.set_seed]

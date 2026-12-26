@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dg8uyswbfkvo"
-path="res://.godot/imported/high score panel.png-d0c114c171fc4de24f26f4cab64860e3.ctex"
+path="res://.godot/imported/high score panel.png-aeca73d0509b2188711cb88322d3cb01.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visual/UI/high score panel.png"
-dest_files=["res://.godot/imported/high score panel.png-d0c114c171fc4de24f26f4cab64860e3.ctex"]
+source_file="res://Assets/Visual/UI/Panel/high score panel.png"
+dest_files=["res://.godot/imported/high score panel.png-aeca73d0509b2188711cb88322d3cb01.ctex"]
 
 [params]
 
